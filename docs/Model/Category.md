@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **category_url** | **string** |  |
 **description** | **string** |  | [optional]
 **fa_icon** | **string** |  | [optional]
-**platform_image_url** | **string** |  | [optional]
+**platform_img_url** | **string** |  | [optional]
 **title** | **string** |  |
 **children** | [**\OpenAPI\Client\Model\Category[]**](Category.md) |  | [optional]
 

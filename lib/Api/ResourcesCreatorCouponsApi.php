@@ -134,15 +134,18 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupons
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCoupons'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorCoupons200Response
      */
-    public function getV2ResourcesCreatorCoupons($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
+    public function getV2ResourcesCreatorCoupons($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorCouponsWithHttpInfo($coupon_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorCouponsWithHttpInfo($coupon_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -152,15 +155,18 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupons
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCoupons'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorCoupons200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorCouponsWithHttpInfo($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
+    public function getV2ResourcesCreatorCouponsWithHttpInfo($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
     {
-        $request = $this->getV2ResourcesCreatorCouponsRequest($coupon_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorCouponsRequest($coupon_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -276,14 +282,17 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupons
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCoupons'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorCouponsAsync($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
+    public function getV2ResourcesCreatorCouponsAsync($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
     {
-        return $this->getV2ResourcesCreatorCouponsAsyncWithHttpInfo($coupon_ids, $contentType)
+        return $this->getV2ResourcesCreatorCouponsAsyncWithHttpInfo($coupon_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -297,15 +306,18 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupons
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCoupons'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorCouponsAsyncWithHttpInfo($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
+    public function getV2ResourcesCreatorCouponsAsyncWithHttpInfo($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorCoupons200Response';
-        $request = $this->getV2ResourcesCreatorCouponsRequest($coupon_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorCouponsRequest($coupon_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -347,14 +359,29 @@ class ResourcesCreatorCouponsApi
      * Create request for operation 'getV2ResourcesCreatorCoupons'
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCoupons'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorCouponsRequest($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
+    public function getV2ResourcesCreatorCouponsRequest($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCoupons'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorCouponsApi.getV2ResourcesCreatorCoupons, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorCouponsApi.getV2ResourcesCreatorCoupons, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorCouponsApi.getV2ResourcesCreatorCoupons, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/coupons';
@@ -369,6 +396,33 @@ class ResourcesCreatorCouponsApi
             $coupon_ids,
             'coupon_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -441,15 +495,18 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupon entries
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCouponsEntries'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorCouponsEntries200Response
      */
-    public function getV2ResourcesCreatorCouponsEntries($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
+    public function getV2ResourcesCreatorCouponsEntries($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorCouponsEntriesWithHttpInfo($coupon_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorCouponsEntriesWithHttpInfo($coupon_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -459,15 +516,18 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupon entries
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCouponsEntries'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorCouponsEntries200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorCouponsEntriesWithHttpInfo($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
+    public function getV2ResourcesCreatorCouponsEntriesWithHttpInfo($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
     {
-        $request = $this->getV2ResourcesCreatorCouponsEntriesRequest($coupon_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorCouponsEntriesRequest($coupon_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -583,14 +643,17 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupon entries
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCouponsEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorCouponsEntriesAsync($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
+    public function getV2ResourcesCreatorCouponsEntriesAsync($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
     {
-        return $this->getV2ResourcesCreatorCouponsEntriesAsyncWithHttpInfo($coupon_ids, $contentType)
+        return $this->getV2ResourcesCreatorCouponsEntriesAsyncWithHttpInfo($coupon_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -604,15 +667,18 @@ class ResourcesCreatorCouponsApi
      * Fetch a list of your coupon entries
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCouponsEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorCouponsEntriesAsyncWithHttpInfo($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
+    public function getV2ResourcesCreatorCouponsEntriesAsyncWithHttpInfo($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorCouponsEntries200Response';
-        $request = $this->getV2ResourcesCreatorCouponsEntriesRequest($coupon_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorCouponsEntriesRequest($coupon_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -654,14 +720,29 @@ class ResourcesCreatorCouponsApi
      * Create request for operation 'getV2ResourcesCreatorCouponsEntries'
      *
      * @param  array $coupon_ids A comma-separated list of coupon IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorCouponsEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorCouponsEntriesRequest($coupon_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
+    public function getV2ResourcesCreatorCouponsEntriesRequest($coupon_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorCouponsEntries'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorCouponsApi.getV2ResourcesCreatorCouponsEntries, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorCouponsApi.getV2ResourcesCreatorCouponsEntries, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorCouponsApi.getV2ResourcesCreatorCouponsEntries, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/coupons/entries';
@@ -678,6 +759,33 @@ class ResourcesCreatorCouponsApi
             'array', // openApiType
             'form', // style
             false, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
             false // required
         ) ?? []);
 

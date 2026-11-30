@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Resource Class Doc Comment
  *
  * @category Class
- * @description Supported &#39;with&#39; hints: - &#39;Creator&#39;: the resource creator/owner - &#39;Category&#39;: the resource category  - &#39;Description&#39;: the resource description (rendered HTML and BBCode) - &#39;Dependencies&#39;: the resource dependencies section (rendered HTML and BBCode) - &#39;LatestReviews&#39;: list of the 10 latest reviews - &#39;FilterValues&#39;: filter values set by the creator
+ * @description Supported &#39;with&#39; hints: - &#39;Creator&#39;: the resource creator/owner - &#39;Category&#39;: the resource category  - &#39;Description&#39;: the resource description (rendered HTML and BBCode) - &#39;Dependencies&#39;: the resource dependencies section (rendered HTML and BBCode) - &#39;LatestReviews&#39;: list of the 10 latest reviews, returned under the &#x60;Reviews&#x60; key - &#39;FilterValues&#39;: filter values set by the creator - &#39;SaleEventEntry&#39;: the resource&#39;s current sale event entry, if any, returned under the &#x60;SaleEntry&#x60; key - &#39;LatestVersion&#39;: the resource&#39;s current version - &#39;Addons&#39;: the resource&#39;s addons, grouped by addon type
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -65,25 +65,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         'referrer_url' => 'string',
         'referrer_rate' => 'int',
         'creator_id' => 'int',
+        'category_id' => 'int',
         'published_at' => 'int',
         'last_updated_at' => 'int',
-        'purchases' => 'int',
-        'downloads' => 'int',
+        'purchase_count' => 'int',
+        'download_count' => 'int',
         'cover_image_url' => 'string',
         'carousel_image_urls' => 'string[]',
         'review_count' => 'int',
         'review_average' => 'float',
         'list_price' => '\OpenAPI\Client\Model\Price',
         'final_price' => '\OpenAPI\Client\Model\Price',
-        'sale_event_entry' => '\OpenAPI\Client\Model\SaleEventEntry',
+        'sale_entry' => '\OpenAPI\Client\Model\SaleEventEntry',
         'creator' => '\OpenAPI\Client\Model\Member',
         'latest_version' => '\OpenAPI\Client\Model\Version',
-        'latest_update' => '\OpenAPI\Client\Model\Version',
-        'latest_reviews' => '\OpenAPI\Client\Model\Review[]',
+        'reviews' => '\OpenAPI\Client\Model\Review[]',
         'description' => '\OpenAPI\Client\Model\RichText',
         'category' => '\OpenAPI\Client\Model\Category',
         'addons' => 'array<string,\OpenAPI\Client\Model\Addon[]>',
-        'dependencies' => '\OpenAPI\Client\Model\RichText'
+        'dependencies' => '\OpenAPI\Client\Model\RichText',
+        'filter_values' => 'array<string,\OpenAPI\Client\Model\ResourceFilterValuesValue>'
     ];
 
     /**
@@ -101,25 +102,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         'referrer_url' => null,
         'referrer_rate' => null,
         'creator_id' => null,
+        'category_id' => null,
         'published_at' => null,
         'last_updated_at' => null,
-        'purchases' => null,
-        'downloads' => null,
+        'purchase_count' => null,
+        'download_count' => null,
         'cover_image_url' => null,
         'carousel_image_urls' => null,
         'review_count' => null,
         'review_average' => null,
         'list_price' => null,
         'final_price' => null,
-        'sale_event_entry' => null,
+        'sale_entry' => null,
         'creator' => null,
         'latest_version' => null,
-        'latest_update' => null,
-        'latest_reviews' => null,
+        'reviews' => null,
         'description' => null,
         'category' => null,
         'addons' => null,
-        'dependencies' => null
+        'dependencies' => null,
+        'filter_values' => null
     ];
 
     /**
@@ -135,25 +137,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         'referrer_url' => false,
         'referrer_rate' => false,
         'creator_id' => false,
+        'category_id' => false,
         'published_at' => false,
         'last_updated_at' => false,
-        'purchases' => false,
-        'downloads' => false,
+        'purchase_count' => false,
+        'download_count' => false,
         'cover_image_url' => false,
         'carousel_image_urls' => false,
         'review_count' => false,
         'review_average' => false,
         'list_price' => false,
         'final_price' => false,
-        'sale_event_entry' => false,
+        'sale_entry' => false,
         'creator' => false,
         'latest_version' => false,
-        'latest_update' => false,
-        'latest_reviews' => false,
+        'reviews' => false,
         'description' => false,
         'category' => false,
         'addons' => false,
-        'dependencies' => false
+        'dependencies' => false,
+        'filter_values' => false
     ];
 
     /**
@@ -249,25 +252,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         'referrer_url' => 'referrer_url',
         'referrer_rate' => 'referrer_rate',
         'creator_id' => 'creator_id',
+        'category_id' => 'category_id',
         'published_at' => 'published_at',
         'last_updated_at' => 'last_updated_at',
-        'purchases' => 'purchases',
-        'downloads' => 'downloads',
+        'purchase_count' => 'purchase_count',
+        'download_count' => 'download_count',
         'cover_image_url' => 'cover_image_url',
         'carousel_image_urls' => 'carousel_image_urls',
         'review_count' => 'review_count',
         'review_average' => 'review_average',
         'list_price' => 'ListPrice',
         'final_price' => 'FinalPrice',
-        'sale_event_entry' => 'SaleEventEntry',
+        'sale_entry' => 'SaleEntry',
         'creator' => 'Creator',
         'latest_version' => 'LatestVersion',
-        'latest_update' => 'LatestUpdate',
-        'latest_reviews' => 'LatestReviews',
+        'reviews' => 'Reviews',
         'description' => 'Description',
         'category' => 'Category',
         'addons' => 'Addons',
-        'dependencies' => 'Dependencies'
+        'dependencies' => 'Dependencies',
+        'filter_values' => 'FilterValues'
     ];
 
     /**
@@ -283,25 +287,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         'referrer_url' => 'setReferrerUrl',
         'referrer_rate' => 'setReferrerRate',
         'creator_id' => 'setCreatorId',
+        'category_id' => 'setCategoryId',
         'published_at' => 'setPublishedAt',
         'last_updated_at' => 'setLastUpdatedAt',
-        'purchases' => 'setPurchases',
-        'downloads' => 'setDownloads',
+        'purchase_count' => 'setPurchaseCount',
+        'download_count' => 'setDownloadCount',
         'cover_image_url' => 'setCoverImageUrl',
         'carousel_image_urls' => 'setCarouselImageUrls',
         'review_count' => 'setReviewCount',
         'review_average' => 'setReviewAverage',
         'list_price' => 'setListPrice',
         'final_price' => 'setFinalPrice',
-        'sale_event_entry' => 'setSaleEventEntry',
+        'sale_entry' => 'setSaleEntry',
         'creator' => 'setCreator',
         'latest_version' => 'setLatestVersion',
-        'latest_update' => 'setLatestUpdate',
-        'latest_reviews' => 'setLatestReviews',
+        'reviews' => 'setReviews',
         'description' => 'setDescription',
         'category' => 'setCategory',
         'addons' => 'setAddons',
-        'dependencies' => 'setDependencies'
+        'dependencies' => 'setDependencies',
+        'filter_values' => 'setFilterValues'
     ];
 
     /**
@@ -317,25 +322,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         'referrer_url' => 'getReferrerUrl',
         'referrer_rate' => 'getReferrerRate',
         'creator_id' => 'getCreatorId',
+        'category_id' => 'getCategoryId',
         'published_at' => 'getPublishedAt',
         'last_updated_at' => 'getLastUpdatedAt',
-        'purchases' => 'getPurchases',
-        'downloads' => 'getDownloads',
+        'purchase_count' => 'getPurchaseCount',
+        'download_count' => 'getDownloadCount',
         'cover_image_url' => 'getCoverImageUrl',
         'carousel_image_urls' => 'getCarouselImageUrls',
         'review_count' => 'getReviewCount',
         'review_average' => 'getReviewAverage',
         'list_price' => 'getListPrice',
         'final_price' => 'getFinalPrice',
-        'sale_event_entry' => 'getSaleEventEntry',
+        'sale_entry' => 'getSaleEntry',
         'creator' => 'getCreator',
         'latest_version' => 'getLatestVersion',
-        'latest_update' => 'getLatestUpdate',
-        'latest_reviews' => 'getLatestReviews',
+        'reviews' => 'getReviews',
         'description' => 'getDescription',
         'category' => 'getCategory',
         'addons' => 'getAddons',
-        'dependencies' => 'getDependencies'
+        'dependencies' => 'getDependencies',
+        'filter_values' => 'getFilterValues'
     ];
 
     /**
@@ -402,25 +408,26 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('referrer_url', $data ?? [], null);
         $this->setIfExists('referrer_rate', $data ?? [], null);
         $this->setIfExists('creator_id', $data ?? [], null);
+        $this->setIfExists('category_id', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('last_updated_at', $data ?? [], null);
-        $this->setIfExists('purchases', $data ?? [], null);
-        $this->setIfExists('downloads', $data ?? [], null);
+        $this->setIfExists('purchase_count', $data ?? [], null);
+        $this->setIfExists('download_count', $data ?? [], null);
         $this->setIfExists('cover_image_url', $data ?? [], null);
         $this->setIfExists('carousel_image_urls', $data ?? [], null);
         $this->setIfExists('review_count', $data ?? [], null);
         $this->setIfExists('review_average', $data ?? [], null);
         $this->setIfExists('list_price', $data ?? [], null);
         $this->setIfExists('final_price', $data ?? [], null);
-        $this->setIfExists('sale_event_entry', $data ?? [], null);
+        $this->setIfExists('sale_entry', $data ?? [], null);
         $this->setIfExists('creator', $data ?? [], null);
         $this->setIfExists('latest_version', $data ?? [], null);
-        $this->setIfExists('latest_update', $data ?? [], null);
-        $this->setIfExists('latest_reviews', $data ?? [], null);
+        $this->setIfExists('reviews', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('addons', $data ?? [], null);
         $this->setIfExists('dependencies', $data ?? [], null);
+        $this->setIfExists('filter_values', $data ?? [], null);
     }
 
     /**
@@ -655,6 +662,33 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets category_id
+     *
+     * @return int|null
+     */
+    public function getCategoryId()
+    {
+        return $this->container['category_id'];
+    }
+
+    /**
+     * Sets category_id
+     *
+     * @param int|null $category_id category_id
+     *
+     * @return self
+     */
+    public function setCategoryId($category_id)
+    {
+        if (is_null($category_id)) {
+            throw new \InvalidArgumentException('non-nullable category_id cannot be null');
+        }
+        $this->container['category_id'] = $category_id;
+
+        return $this;
+    }
+
+    /**
      * Gets published_at
      *
      * @return int|null
@@ -709,55 +743,55 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets purchases
+     * Gets purchase_count
      *
      * @return int|null
      */
-    public function getPurchases()
+    public function getPurchaseCount()
     {
-        return $this->container['purchases'];
+        return $this->container['purchase_count'];
     }
 
     /**
-     * Sets purchases
+     * Sets purchase_count
      *
-     * @param int|null $purchases purchases
+     * @param int|null $purchase_count purchase_count
      *
      * @return self
      */
-    public function setPurchases($purchases)
+    public function setPurchaseCount($purchase_count)
     {
-        if (is_null($purchases)) {
-            throw new \InvalidArgumentException('non-nullable purchases cannot be null');
+        if (is_null($purchase_count)) {
+            throw new \InvalidArgumentException('non-nullable purchase_count cannot be null');
         }
-        $this->container['purchases'] = $purchases;
+        $this->container['purchase_count'] = $purchase_count;
 
         return $this;
     }
 
     /**
-     * Gets downloads
+     * Gets download_count
      *
      * @return int|null
      */
-    public function getDownloads()
+    public function getDownloadCount()
     {
-        return $this->container['downloads'];
+        return $this->container['download_count'];
     }
 
     /**
-     * Sets downloads
+     * Sets download_count
      *
-     * @param int|null $downloads downloads
+     * @param int|null $download_count download_count
      *
      * @return self
      */
-    public function setDownloads($downloads)
+    public function setDownloadCount($download_count)
     {
-        if (is_null($downloads)) {
-            throw new \InvalidArgumentException('non-nullable downloads cannot be null');
+        if (is_null($download_count)) {
+            throw new \InvalidArgumentException('non-nullable download_count cannot be null');
         }
-        $this->container['downloads'] = $downloads;
+        $this->container['download_count'] = $download_count;
 
         return $this;
     }
@@ -925,28 +959,28 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets sale_event_entry
+     * Gets sale_entry
      *
      * @return \OpenAPI\Client\Model\SaleEventEntry|null
      */
-    public function getSaleEventEntry()
+    public function getSaleEntry()
     {
-        return $this->container['sale_event_entry'];
+        return $this->container['sale_entry'];
     }
 
     /**
-     * Sets sale_event_entry
+     * Sets sale_entry
      *
-     * @param \OpenAPI\Client\Model\SaleEventEntry|null $sale_event_entry sale_event_entry
+     * @param \OpenAPI\Client\Model\SaleEventEntry|null $sale_entry sale_entry
      *
      * @return self
      */
-    public function setSaleEventEntry($sale_event_entry)
+    public function setSaleEntry($sale_entry)
     {
-        if (is_null($sale_event_entry)) {
-            throw new \InvalidArgumentException('non-nullable sale_event_entry cannot be null');
+        if (is_null($sale_entry)) {
+            throw new \InvalidArgumentException('non-nullable sale_entry cannot be null');
         }
-        $this->container['sale_event_entry'] = $sale_event_entry;
+        $this->container['sale_entry'] = $sale_entry;
 
         return $this;
     }
@@ -1006,55 +1040,28 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets latest_update
-     *
-     * @return \OpenAPI\Client\Model\Version|null
-     */
-    public function getLatestUpdate()
-    {
-        return $this->container['latest_update'];
-    }
-
-    /**
-     * Sets latest_update
-     *
-     * @param \OpenAPI\Client\Model\Version|null $latest_update latest_update
-     *
-     * @return self
-     */
-    public function setLatestUpdate($latest_update)
-    {
-        if (is_null($latest_update)) {
-            throw new \InvalidArgumentException('non-nullable latest_update cannot be null');
-        }
-        $this->container['latest_update'] = $latest_update;
-
-        return $this;
-    }
-
-    /**
-     * Gets latest_reviews
+     * Gets reviews
      *
      * @return \OpenAPI\Client\Model\Review[]|null
      */
-    public function getLatestReviews()
+    public function getReviews()
     {
-        return $this->container['latest_reviews'];
+        return $this->container['reviews'];
     }
 
     /**
-     * Sets latest_reviews
+     * Sets reviews
      *
-     * @param \OpenAPI\Client\Model\Review[]|null $latest_reviews latest_reviews
+     * @param \OpenAPI\Client\Model\Review[]|null $reviews reviews
      *
      * @return self
      */
-    public function setLatestReviews($latest_reviews)
+    public function setReviews($reviews)
     {
-        if (is_null($latest_reviews)) {
-            throw new \InvalidArgumentException('non-nullable latest_reviews cannot be null');
+        if (is_null($reviews)) {
+            throw new \InvalidArgumentException('non-nullable reviews cannot be null');
         }
-        $this->container['latest_reviews'] = $latest_reviews;
+        $this->container['reviews'] = $reviews;
 
         return $this;
     }
@@ -1163,6 +1170,33 @@ class Resource implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable dependencies cannot be null');
         }
         $this->container['dependencies'] = $dependencies;
+
+        return $this;
+    }
+
+    /**
+     * Gets filter_values
+     *
+     * @return array<string,\OpenAPI\Client\Model\ResourceFilterValuesValue>|null
+     */
+    public function getFilterValues()
+    {
+        return $this->container['filter_values'];
+    }
+
+    /**
+     * Sets filter_values
+     *
+     * @param array<string,\OpenAPI\Client\Model\ResourceFilterValuesValue>|null $filter_values Keyed by filter field ID. Single-choice and text fields hold a string; multi-choice fields hold a list of the selected choice keys.
+     *
+     * @return self
+     */
+    public function setFilterValues($filter_values)
+    {
+        if (is_null($filter_values)) {
+            throw new \InvalidArgumentException('non-nullable filter_values cannot be null');
+        }
+        $this->container['filter_values'] = $filter_values;
 
         return $this;
     }

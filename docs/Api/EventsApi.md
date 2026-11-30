@@ -11,7 +11,7 @@ All URIs are relative to https://api.builtbybit.com, except if the operation def
 ## `getV2Events()`
 
 ```php
-getV2Events(): \OpenAPI\Client\Model\GetV2Events200Response
+getV2Events($page, $per_page, $with): \OpenAPI\Client\Model\GetV2Events200Response
 ```
 
 Fetch a list of pending events
@@ -35,9 +35,12 @@ $apiInstance = new OpenAPI\Client\Api\EventsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2Events();
+    $result = $apiInstance->getV2Events($page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EventsApi->getV2Events: ', $e->getMessage(), PHP_EOL;
@@ -46,7 +49,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 
@@ -80,11 +87,17 @@ Mark events as complete
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\EventsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $post_v2_events_complete_request = new \OpenAPI\Client\Model\PostV2EventsCompleteRequest(); // \OpenAPI\Client\Model\PostV2EventsCompleteRequest
 
@@ -108,7 +121,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[token](../../README.md#token)
 
 ### HTTP request headers
 

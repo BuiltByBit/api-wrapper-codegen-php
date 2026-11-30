@@ -11,7 +11,7 @@ All URIs are relative to https://api.builtbybit.com, except if the operation def
 ## `getV2ResourcesCreatorBundles()`
 
 ```php
-getV2ResourcesCreatorBundles($bundle_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorBundles200Response
+getV2ResourcesCreatorBundles($bundle_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorBundles200Response
 ```
 
 Fetch a list of your bundles
@@ -36,9 +36,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorBundlesApi(
     $config
 );
 $bundle_ids = NULL; // array | A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorBundles($bundle_ids);
+    $result = $apiInstance->getV2ResourcesCreatorBundles($bundle_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorBundlesApi->getV2ResourcesCreatorBundles: ', $e->getMessage(), PHP_EOL;
@@ -50,6 +53,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **bundle_ids** | [**array**](../Model/.md)| A comma-separated list of bundle IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 
@@ -71,7 +77,7 @@ try {
 ## `getV2ResourcesCreatorBundlesEntries()`
 
 ```php
-getV2ResourcesCreatorBundlesEntries($bundle_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorBundlesEntries200Response
+getV2ResourcesCreatorBundlesEntries($bundle_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorBundlesEntries200Response
 ```
 
 Fetch a list of your bundle entries
@@ -96,9 +102,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorBundlesApi(
     $config
 );
 $bundle_ids = NULL; // array | A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorBundlesEntries($bundle_ids);
+    $result = $apiInstance->getV2ResourcesCreatorBundlesEntries($bundle_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorBundlesApi->getV2ResourcesCreatorBundlesEntries: ', $e->getMessage(), PHP_EOL;
@@ -110,6 +119,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **bundle_ids** | [**array**](../Model/.md)| A comma-separated list of bundle IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 

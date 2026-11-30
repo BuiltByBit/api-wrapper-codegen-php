@@ -25,10 +25,10 @@ Supported grant types: `authorization_code`, and `refresh_token`.  Must authenti
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: token
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+// Configure HTTP basic authorization: basic
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
 
 
 $apiInstance = new OpenAPI\Client\Api\Oauth2Api(
@@ -63,7 +63,7 @@ try {
 
 ### Authorization
 
-[token](../../README.md#token)
+[basic](../../README.md#basic)
 
 ### HTTP request headers
 
@@ -91,10 +91,10 @@ Must authenticate via HTTP Basic Authentication, using your OAuth2 client creden
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
-// Configure API key authorization: token
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
-// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+// Configure HTTP basic authorization: basic
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
 
 
 $apiInstance = new OpenAPI\Client\Api\Oauth2Api(
@@ -129,7 +129,7 @@ try {
 
 ### Authorization
 
-[token](../../README.md#token)
+[basic](../../README.md#basic)
 
 ### HTTP request headers
 

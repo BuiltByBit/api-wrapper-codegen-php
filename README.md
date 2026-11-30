@@ -82,16 +82,18 @@ All URIs are relative to *https://api.builtbybit.com*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AnalyticsApi* | [**getV2Analytics**](docs/Api/AnalyticsApi.md#getv2analytics) | **GET** /v2/analytics | Fetch a list of analytics definitions
+*AnalyticsApi* | [**getV2AnalyticsFunnel**](docs/Api/AnalyticsApi.md#getv2analyticsfunnel) | **GET** /v2/analytics/funnel | Fetch an analytics funnel
 *AnalyticsApi* | [**getV2AnalyticsGraph**](docs/Api/AnalyticsApi.md#getv2analyticsgraph) | **GET** /v2/analytics/graph | Fetch analytics graph data
+*AnalyticsApi* | [**getV2AnalyticsPie**](docs/Api/AnalyticsApi.md#getv2analyticspie) | **GET** /v2/analytics/pie | Fetch an analytics pie chart
 *AnalyticsApi* | [**getV2AnalyticsSingle**](docs/Api/AnalyticsApi.md#getv2analyticssingle) | **GET** /v2/analytics/single | Fetch a single analytics value
-*DefaultApi* | [**getV2MembersSelf**](docs/Api/DefaultApi.md#getv2membersself) | **GET** /v2/members/self | Fetch self member information
+*AnalyticsApi* | [**getV2AnalyticsTable**](docs/Api/AnalyticsApi.md#getv2analyticstable) | **GET** /v2/analytics/table | Fetch an analytics table
 *DeploymentsApi* | [**postV2DeploymentsUpgrade**](docs/Api/DeploymentsApi.md#postv2deploymentsupgrade) | **POST** /v2/deployments/upgrade | Upgrade a short-lived token
 *EventsApi* | [**getV2Events**](docs/Api/EventsApi.md#getv2events) | **GET** /v2/events | Fetch a list of pending events
 *EventsApi* | [**postV2EventsComplete**](docs/Api/EventsApi.md#postv2eventscomplete) | **POST** /v2/events/complete | Mark events as complete
 *HealthApi* | [**getV2Health**](docs/Api/HealthApi.md#getv2health) | **GET** /v2/health | Retrieve a health status
+*MembersApi* | [**getV2MembersSelf**](docs/Api/MembersApi.md#getv2membersself) | **GET** /v2/members/self | Fetch self member information
 *Oauth2Api* | [**getOauth2Token**](docs/Api/Oauth2Api.md#getoauth2token) | **POST** /oauth2/token | Request an access token using an existing grant
 *Oauth2Api* | [**getOauth2TokenRevoke**](docs/Api/Oauth2Api.md#getoauth2tokenrevoke) | **POST** /oauth2/token/revoke | Revoke an existing access or refresh token
-*ResourcesCreatorApi* | [**getV2ResourcesCreatorAddons**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatoraddons) | **GET** /v2/resources/creator/addons | Fetch a list of your resources&#39; addons
 *ResourcesCreatorApi* | [**getV2ResourcesCreatorLicenses**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatorlicenses) | **GET** /v2/resources/creator/licenses | Fetch a list of your resources&#39; licenses
 *ResourcesCreatorApi* | [**getV2ResourcesCreatorPurchases**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatorpurchases) | **GET** /v2/resources/creator/purchases | Fetch a list of your resources&#39; purchases
 *ResourcesCreatorApi* | [**getV2ResourcesCreatorResources**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatorresources) | **GET** /v2/resources/creator/resources | Fetch a list of your resources
@@ -99,9 +101,11 @@ Class | Method | HTTP request | Description
 *ResourcesCreatorApi* | [**getV2ResourcesCreatorStores**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatorstores) | **GET** /v2/resources/creator/stores | Fetch a list of your stores
 *ResourcesCreatorApi* | [**getV2ResourcesCreatorUpdates**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatorupdates) | **GET** /v2/resources/creator/updates | Fetch a list of your resource&#39;s updates
 *ResourcesCreatorApi* | [**getV2ResourcesCreatorVersions**](docs/Api/ResourcesCreatorApi.md#getv2resourcescreatorversions) | **GET** /v2/resources/creator/versions | Fetch a list of your resources&#39; versions
-*ResourcesCreatorApi* | [**postV2ResourcesCreatorAddonsUpdate**](docs/Api/ResourcesCreatorApi.md#postv2resourcescreatoraddonsupdate) | **POST** /v2/resources/creator/addons/update | Post an addon update
 *ResourcesCreatorApi* | [**postV2ResourcesCreatorApiAssetsUpdate**](docs/Api/ResourcesCreatorApi.md#postv2resourcescreatorapiassetsupdate) | **POST** /v2/resources/creator/api-assets/update | Post an API asset update
 *ResourcesCreatorApi* | [**postV2ResourcesCreatorUpdate**](docs/Api/ResourcesCreatorApi.md#postv2resourcescreatorupdate) | **POST** /v2/resources/creator/update | Post a resource update
+*ResourcesCreatorAddonsApi* | [**getV2ResourcesCreatorAddons**](docs/Api/ResourcesCreatorAddonsApi.md#getv2resourcescreatoraddons) | **GET** /v2/resources/creator/addons | Fetch a list of your resources&#39; addons
+*ResourcesCreatorAddonsApi* | [**getV2ResourcesCreatorAddonsLicenses**](docs/Api/ResourcesCreatorAddonsApi.md#getv2resourcescreatoraddonslicenses) | **GET** /v2/resources/creator/addons/licenses | Fetch a list of your addons&#39; licenses
+*ResourcesCreatorAddonsApi* | [**postV2ResourcesCreatorAddonsUpdate**](docs/Api/ResourcesCreatorAddonsApi.md#postv2resourcescreatoraddonsupdate) | **POST** /v2/resources/creator/addons/update | Post an addon update
 *ResourcesCreatorBatchApi* | [**getV2ResourcesCreatorBatch**](docs/Api/ResourcesCreatorBatchApi.md#getv2resourcescreatorbatch) | **GET** /v2/resources/creator/batch | Fetch a list of your batches edits
 *ResourcesCreatorBatchApi* | [**postV2ResourcesCreatorBatch**](docs/Api/ResourcesCreatorBatchApi.md#postv2resourcescreatorbatch) | **POST** /v2/resources/creator/batch | Submit a new batch edit
 *ResourcesCreatorBundlesApi* | [**getV2ResourcesCreatorBundles**](docs/Api/ResourcesCreatorBundlesApi.md#getv2resourcescreatorbundles) | **GET** /v2/resources/creator/bundles | Fetch a list of your bundles
@@ -131,11 +135,14 @@ Class | Method | HTTP request | Description
 ## Models
 
 - [Addon](docs/Model/Addon.md)
+- [AddonLicense](docs/Model/AddonLicense.md)
 - [Analytic](docs/Model/Analytic.md)
+- [AnalyticColumns1](docs/Model/AnalyticColumns1.md)
 - [AnalyticFiltersValue](docs/Model/AnalyticFiltersValue.md)
 - [AnalyticGraphData](docs/Model/AnalyticGraphData.md)
 - [AnalyticGraphDataPeriod](docs/Model/AnalyticGraphDataPeriod.md)
 - [AnalyticGraphDataPoint](docs/Model/AnalyticGraphDataPoint.md)
+- [AnalyticPeriod](docs/Model/AnalyticPeriod.md)
 - [Batch](docs/Model/Batch.md)
 - [Bundle](docs/Model/Bundle.md)
 - [BundleEntry](docs/Model/BundleEntry.md)
@@ -163,10 +170,18 @@ Class | Method | HTTP request | Description
 - [GetResourcesDiscoverResources4XXResponseError](docs/Model/GetResourcesDiscoverResources4XXResponseError.md)
 - [GetV2Analytics200Response](docs/Model/GetV2Analytics200Response.md)
 - [GetV2Analytics200ResponseData](docs/Model/GetV2Analytics200ResponseData.md)
+- [GetV2AnalyticsFunnel200Response](docs/Model/GetV2AnalyticsFunnel200Response.md)
+- [GetV2AnalyticsFunnel200ResponseData](docs/Model/GetV2AnalyticsFunnel200ResponseData.md)
+- [GetV2AnalyticsFunnel200ResponseDataStepsInner](docs/Model/GetV2AnalyticsFunnel200ResponseDataStepsInner.md)
 - [GetV2AnalyticsGraph200Response](docs/Model/GetV2AnalyticsGraph200Response.md)
+- [GetV2AnalyticsPie200Response](docs/Model/GetV2AnalyticsPie200Response.md)
+- [GetV2AnalyticsPie200ResponseData](docs/Model/GetV2AnalyticsPie200ResponseData.md)
+- [GetV2AnalyticsPie200ResponseDataSlicesInner](docs/Model/GetV2AnalyticsPie200ResponseDataSlicesInner.md)
 - [GetV2AnalyticsSingle200Response](docs/Model/GetV2AnalyticsSingle200Response.md)
 - [GetV2AnalyticsSingle200ResponseData](docs/Model/GetV2AnalyticsSingle200ResponseData.md)
 - [GetV2AnalyticsSingle200ResponseDataPeriod](docs/Model/GetV2AnalyticsSingle200ResponseDataPeriod.md)
+- [GetV2AnalyticsTable200Response](docs/Model/GetV2AnalyticsTable200Response.md)
+- [GetV2AnalyticsTable200ResponseData](docs/Model/GetV2AnalyticsTable200ResponseData.md)
 - [GetV2Events200Response](docs/Model/GetV2Events200Response.md)
 - [GetV2Events200ResponseData](docs/Model/GetV2Events200ResponseData.md)
 - [GetV2Health200Response](docs/Model/GetV2Health200Response.md)
@@ -174,6 +189,8 @@ Class | Method | HTTP request | Description
 - [GetV2MembersSelf200ResponseData](docs/Model/GetV2MembersSelf200ResponseData.md)
 - [GetV2ResourcesCreatorAddons200Response](docs/Model/GetV2ResourcesCreatorAddons200Response.md)
 - [GetV2ResourcesCreatorAddons200ResponseData](docs/Model/GetV2ResourcesCreatorAddons200ResponseData.md)
+- [GetV2ResourcesCreatorAddonsLicenses200Response](docs/Model/GetV2ResourcesCreatorAddonsLicenses200Response.md)
+- [GetV2ResourcesCreatorAddonsLicenses200ResponseData](docs/Model/GetV2ResourcesCreatorAddonsLicenses200ResponseData.md)
 - [GetV2ResourcesCreatorBatch200Response](docs/Model/GetV2ResourcesCreatorBatch200Response.md)
 - [GetV2ResourcesCreatorBatch200ResponseData](docs/Model/GetV2ResourcesCreatorBatch200ResponseData.md)
 - [GetV2ResourcesCreatorBundles200Response](docs/Model/GetV2ResourcesCreatorBundles200Response.md)
@@ -231,8 +248,12 @@ Class | Method | HTTP request | Description
 - [PostV2DeploymentsUpgradeRequest](docs/Model/PostV2DeploymentsUpgradeRequest.md)
 - [PostV2EventsComplete200Response](docs/Model/PostV2EventsComplete200Response.md)
 - [PostV2EventsCompleteRequest](docs/Model/PostV2EventsCompleteRequest.md)
+- [PostV2ResourcesCreatorAddonsUpdate200Response](docs/Model/PostV2ResourcesCreatorAddonsUpdate200Response.md)
+- [PostV2ResourcesCreatorAddonsUpdate200ResponseData](docs/Model/PostV2ResourcesCreatorAddonsUpdate200ResponseData.md)
 - [PostV2ResourcesCreatorAddonsUpdateRequest](docs/Model/PostV2ResourcesCreatorAddonsUpdateRequest.md)
 - [PostV2ResourcesCreatorAddonsUpdateRequestFile](docs/Model/PostV2ResourcesCreatorAddonsUpdateRequestFile.md)
+- [PostV2ResourcesCreatorApiAssetsUpdate200Response](docs/Model/PostV2ResourcesCreatorApiAssetsUpdate200Response.md)
+- [PostV2ResourcesCreatorApiAssetsUpdate200ResponseData](docs/Model/PostV2ResourcesCreatorApiAssetsUpdate200ResponseData.md)
 - [PostV2ResourcesCreatorApiAssetsUpdateRequest](docs/Model/PostV2ResourcesCreatorApiAssetsUpdateRequest.md)
 - [PostV2ResourcesCreatorApiAssetsUpdateRequestFile](docs/Model/PostV2ResourcesCreatorApiAssetsUpdateRequestFile.md)
 - [PostV2ResourcesCreatorBatch200Response](docs/Model/PostV2ResourcesCreatorBatch200Response.md)
@@ -260,6 +281,7 @@ Class | Method | HTTP request | Description
 - [Price](docs/Model/Price.md)
 - [Purchase](docs/Model/Purchase.md)
 - [Resource](docs/Model/Resource.md)
+- [ResourceFilterValuesValue](docs/Model/ResourceFilterValuesValue.md)
 - [Review](docs/Model/Review.md)
 - [RichText](docs/Model/RichText.md)
 - [SaleEvent](docs/Model/SaleEvent.md)
@@ -271,6 +293,10 @@ Class | Method | HTTP request | Description
 ## Authorization
 
 Authentication schemes defined for the API:
+### basic
+
+- **Type**: HTTP basic authentication
+
 ### token
 
 - **Type**: API key

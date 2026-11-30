@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Version Class Doc Comment
  *
  * @category Class
- * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this version relates to
+ * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this version relates to (returned under the &#x60;resource&#x60; key)
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -195,7 +195,7 @@ class Version implements ModelInterface, ArrayAccess, \JsonSerializable
         'download_count' => 'download_count',
         'review_count' => 'review_count',
         'review_average' => 'review_average',
-        'resource' => 'Resource'
+        'resource' => 'resource'
     ];
 
     /**

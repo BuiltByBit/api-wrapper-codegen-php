@@ -61,8 +61,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         'desc' => 'string',
         'graph' => 'bool',
         'single' => 'bool',
-        'filters' => 'array<string,\OpenAPI\Client\Model\AnalyticFiltersValue>',
-        'periods' => 'string[]'
+        'table' => 'bool',
+        'pie' => 'bool',
+        'funnel' => 'bool',
+        'columns' => 'array<string,\OpenAPI\Client\Model\AnalyticColumns1>',
+        'filters' => 'array<string,\OpenAPI\Client\Model\AnalyticFiltersValue>'
     ];
 
     /**
@@ -77,8 +80,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         'desc' => null,
         'graph' => null,
         'single' => null,
-        'filters' => null,
-        'periods' => null
+        'table' => null,
+        'pie' => null,
+        'funnel' => null,
+        'columns' => null,
+        'filters' => null
     ];
 
     /**
@@ -91,8 +97,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         'desc' => false,
         'graph' => false,
         'single' => false,
-        'filters' => false,
-        'periods' => false
+        'table' => false,
+        'pie' => false,
+        'funnel' => false,
+        'columns' => false,
+        'filters' => false
     ];
 
     /**
@@ -185,8 +194,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         'desc' => 'desc',
         'graph' => 'graph',
         'single' => 'single',
-        'filters' => 'filters',
-        'periods' => 'periods'
+        'table' => 'table',
+        'pie' => 'pie',
+        'funnel' => 'funnel',
+        'columns' => 'columns',
+        'filters' => 'filters'
     ];
 
     /**
@@ -199,8 +211,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         'desc' => 'setDesc',
         'graph' => 'setGraph',
         'single' => 'setSingle',
-        'filters' => 'setFilters',
-        'periods' => 'setPeriods'
+        'table' => 'setTable',
+        'pie' => 'setPie',
+        'funnel' => 'setFunnel',
+        'columns' => 'setColumns',
+        'filters' => 'setFilters'
     ];
 
     /**
@@ -213,8 +228,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         'desc' => 'getDesc',
         'graph' => 'getGraph',
         'single' => 'getSingle',
-        'filters' => 'getFilters',
-        'periods' => 'getPeriods'
+        'table' => 'getTable',
+        'pie' => 'getPie',
+        'funnel' => 'getFunnel',
+        'columns' => 'getColumns',
+        'filters' => 'getFilters'
     ];
 
     /**
@@ -278,8 +296,11 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('desc', $data ?? [], null);
         $this->setIfExists('graph', $data ?? [], null);
         $this->setIfExists('single', $data ?? [], null);
+        $this->setIfExists('table', $data ?? [], null);
+        $this->setIfExists('pie', $data ?? [], null);
+        $this->setIfExists('funnel', $data ?? [], null);
+        $this->setIfExists('columns', $data ?? [], null);
         $this->setIfExists('filters', $data ?? [], null);
-        $this->setIfExists('periods', $data ?? [], null);
     }
 
     /**
@@ -433,6 +454,114 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets table
+     *
+     * @return bool|null
+     */
+    public function getTable()
+    {
+        return $this->container['table'];
+    }
+
+    /**
+     * Sets table
+     *
+     * @param bool|null $table Whether or not this analytic can be requested via the /v2/analytics/table endpoint.
+     *
+     * @return self
+     */
+    public function setTable($table)
+    {
+        if (is_null($table)) {
+            throw new \InvalidArgumentException('non-nullable table cannot be null');
+        }
+        $this->container['table'] = $table;
+
+        return $this;
+    }
+
+    /**
+     * Gets pie
+     *
+     * @return bool|null
+     */
+    public function getPie()
+    {
+        return $this->container['pie'];
+    }
+
+    /**
+     * Sets pie
+     *
+     * @param bool|null $pie Whether or not this analytic can be requested via the /v2/analytics/pie endpoint.
+     *
+     * @return self
+     */
+    public function setPie($pie)
+    {
+        if (is_null($pie)) {
+            throw new \InvalidArgumentException('non-nullable pie cannot be null');
+        }
+        $this->container['pie'] = $pie;
+
+        return $this;
+    }
+
+    /**
+     * Gets funnel
+     *
+     * @return bool|null
+     */
+    public function getFunnel()
+    {
+        return $this->container['funnel'];
+    }
+
+    /**
+     * Sets funnel
+     *
+     * @param bool|null $funnel Whether or not this analytic can be requested via the /v2/analytics/funnel endpoint.
+     *
+     * @return self
+     */
+    public function setFunnel($funnel)
+    {
+        if (is_null($funnel)) {
+            throw new \InvalidArgumentException('non-nullable funnel cannot be null');
+        }
+        $this->container['funnel'] = $funnel;
+
+        return $this;
+    }
+
+    /**
+     * Gets columns
+     *
+     * @return array<string,\OpenAPI\Client\Model\AnalyticColumns1>|null
+     */
+    public function getColumns()
+    {
+        return $this->container['columns'];
+    }
+
+    /**
+     * Sets columns
+     *
+     * @param array<string,\OpenAPI\Client\Model\AnalyticColumns1>|null $columns The columns of a table analytic, keyed by column ID. Empty for analytics which don't support tables.
+     *
+     * @return self
+     */
+    public function setColumns($columns)
+    {
+        if (is_null($columns)) {
+            throw new \InvalidArgumentException('non-nullable columns cannot be null');
+        }
+        $this->container['columns'] = $columns;
+
+        return $this;
+    }
+
+    /**
      * Gets filters
      *
      * @return array<string,\OpenAPI\Client\Model\AnalyticFiltersValue>|null
@@ -455,33 +584,6 @@ class Analytic implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable filters cannot be null');
         }
         $this->container['filters'] = $filters;
-
-        return $this;
-    }
-
-    /**
-     * Gets periods
-     *
-     * @return string[]|null
-     */
-    public function getPeriods()
-    {
-        return $this->container['periods'];
-    }
-
-    /**
-     * Sets periods
-     *
-     * @param string[]|null $periods periods
-     *
-     * @return self
-     */
-    public function setPeriods($periods)
-    {
-        if (is_null($periods)) {
-            throw new \InvalidArgumentException('non-nullable periods cannot be null');
-        }
-        $this->container['periods'] = $periods;
 
         return $this;
     }

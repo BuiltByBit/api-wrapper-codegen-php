@@ -65,6 +65,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         'active' => 'bool',
         'start_date' => 'int',
         'end_date' => 'int',
+        'unrenewable' => 'bool',
         'resource' => '\OpenAPI\Client\Model\Resource',
         'buyer' => '\OpenAPI\Client\Model\Member'
     ];
@@ -84,6 +85,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         'active' => null,
         'start_date' => null,
         'end_date' => null,
+        'unrenewable' => null,
         'resource' => null,
         'buyer' => null
     ];
@@ -101,6 +103,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         'active' => false,
         'start_date' => false,
         'end_date' => false,
+        'unrenewable' => false,
         'resource' => false,
         'buyer' => false
     ];
@@ -198,6 +201,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         'active' => 'active',
         'start_date' => 'start_date',
         'end_date' => 'end_date',
+        'unrenewable' => 'unrenewable',
         'resource' => 'Resource',
         'buyer' => 'Buyer'
     ];
@@ -215,6 +219,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         'active' => 'setActive',
         'start_date' => 'setStartDate',
         'end_date' => 'setEndDate',
+        'unrenewable' => 'setUnrenewable',
         'resource' => 'setResource',
         'buyer' => 'setBuyer'
     ];
@@ -232,6 +237,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         'active' => 'getActive',
         'start_date' => 'getStartDate',
         'end_date' => 'getEndDate',
+        'unrenewable' => 'getUnrenewable',
         'resource' => 'getResource',
         'buyer' => 'getBuyer'
     ];
@@ -300,6 +306,7 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('start_date', $data ?? [], null);
         $this->setIfExists('end_date', $data ?? [], null);
+        $this->setIfExists('unrenewable', $data ?? [], null);
         $this->setIfExists('resource', $data ?? [], null);
         $this->setIfExists('buyer', $data ?? [], null);
     }
@@ -537,6 +544,33 @@ class License implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable end_date cannot be null');
         }
         $this->container['end_date'] = $end_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets unrenewable
+     *
+     * @return bool|null
+     */
+    public function getUnrenewable()
+    {
+        return $this->container['unrenewable'];
+    }
+
+    /**
+     * Sets unrenewable
+     *
+     * @param bool|null $unrenewable Whether or not this license has been marked as unable to be renewed.
+     *
+     * @return self
+     */
+    public function setUnrenewable($unrenewable)
+    {
+        if (is_null($unrenewable)) {
+            throw new \InvalidArgumentException('non-nullable unrenewable cannot be null');
+        }
+        $this->container['unrenewable'] = $unrenewable;
 
         return $this;
     }

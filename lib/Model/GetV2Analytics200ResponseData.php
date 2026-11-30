@@ -57,7 +57,9 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
       * @var string[]
       */
     protected static $openAPITypes = [
-        'analytics' => 'array<string,\OpenAPI\Client\Model\Analytic>'
+        'analytics' => 'array<string,\OpenAPI\Client\Model\Analytic>',
+        'periods' => 'string[]',
+        'groupings' => 'string[]'
     ];
 
     /**
@@ -68,7 +70,9 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'analytics' => null
+        'analytics' => null,
+        'periods' => null,
+        'groupings' => null
     ];
 
     /**
@@ -77,7 +81,9 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'analytics' => false
+        'analytics' => false,
+        'periods' => false,
+        'groupings' => false
     ];
 
     /**
@@ -166,7 +172,9 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $attributeMap = [
-        'analytics' => 'analytics'
+        'analytics' => 'analytics',
+        'periods' => 'periods',
+        'groupings' => 'groupings'
     ];
 
     /**
@@ -175,7 +183,9 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $setters = [
-        'analytics' => 'setAnalytics'
+        'analytics' => 'setAnalytics',
+        'periods' => 'setPeriods',
+        'groupings' => 'setGroupings'
     ];
 
     /**
@@ -184,7 +194,9 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $getters = [
-        'analytics' => 'getAnalytics'
+        'analytics' => 'getAnalytics',
+        'periods' => 'getPeriods',
+        'groupings' => 'getGroupings'
     ];
 
     /**
@@ -245,6 +257,8 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
     public function __construct(array $data = null)
     {
         $this->setIfExists('analytics', $data ?? [], null);
+        $this->setIfExists('periods', $data ?? [], null);
+        $this->setIfExists('groupings', $data ?? [], null);
     }
 
     /**
@@ -312,6 +326,60 @@ class GetV2Analytics200ResponseData implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable analytics cannot be null');
         }
         $this->container['analytics'] = $analytics;
+
+        return $this;
+    }
+
+    /**
+     * Gets periods
+     *
+     * @return string[]|null
+     */
+    public function getPeriods()
+    {
+        return $this->container['periods'];
+    }
+
+    /**
+     * Sets periods
+     *
+     * @param string[]|null $periods The values accepted by the `period` parameter.
+     *
+     * @return self
+     */
+    public function setPeriods($periods)
+    {
+        if (is_null($periods)) {
+            throw new \InvalidArgumentException('non-nullable periods cannot be null');
+        }
+        $this->container['periods'] = $periods;
+
+        return $this;
+    }
+
+    /**
+     * Gets groupings
+     *
+     * @return string[]|null
+     */
+    public function getGroupings()
+    {
+        return $this->container['groupings'];
+    }
+
+    /**
+     * Sets groupings
+     *
+     * @param string[]|null $groupings The values accepted by the `grouping` parameter of /v2/analytics/graph.
+     *
+     * @return self
+     */
+    public function setGroupings($groupings)
+    {
+        if (is_null($groupings)) {
+            throw new \InvalidArgumentException('non-nullable groupings cannot be null');
+        }
+        $this->container['groupings'] = $groupings;
 
         return $this;
     }

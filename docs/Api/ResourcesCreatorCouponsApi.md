@@ -12,7 +12,7 @@ All URIs are relative to https://api.builtbybit.com, except if the operation def
 ## `getV2ResourcesCreatorCoupons()`
 
 ```php
-getV2ResourcesCreatorCoupons($coupon_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorCoupons200Response
+getV2ResourcesCreatorCoupons($coupon_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorCoupons200Response
 ```
 
 Fetch a list of your coupons
@@ -37,9 +37,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorCouponsApi(
     $config
 );
 $coupon_ids = NULL; // array | A comma-separated list of coupon IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorCoupons($coupon_ids);
+    $result = $apiInstance->getV2ResourcesCreatorCoupons($coupon_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorCouponsApi->getV2ResourcesCreatorCoupons: ', $e->getMessage(), PHP_EOL;
@@ -51,6 +54,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **coupon_ids** | [**array**](../Model/.md)| A comma-separated list of coupon IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 
@@ -72,7 +78,7 @@ try {
 ## `getV2ResourcesCreatorCouponsEntries()`
 
 ```php
-getV2ResourcesCreatorCouponsEntries($coupon_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorCouponsEntries200Response
+getV2ResourcesCreatorCouponsEntries($coupon_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorCouponsEntries200Response
 ```
 
 Fetch a list of your coupon entries
@@ -97,9 +103,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorCouponsApi(
     $config
 );
 $coupon_ids = NULL; // array | A comma-separated list of coupon IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorCouponsEntries($coupon_ids);
+    $result = $apiInstance->getV2ResourcesCreatorCouponsEntries($coupon_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorCouponsApi->getV2ResourcesCreatorCouponsEntries: ', $e->getMessage(), PHP_EOL;
@@ -111,6 +120,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **coupon_ids** | [**array**](../Model/.md)| A comma-separated list of coupon IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 

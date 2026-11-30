@@ -74,10 +74,19 @@ class AnalyticsApi
         'getV2Analytics' => [
             'application/json',
         ],
+        'getV2AnalyticsFunnel' => [
+            'application/json',
+        ],
         'getV2AnalyticsGraph' => [
             'application/json',
         ],
+        'getV2AnalyticsPie' => [
+            'application/json',
+        ],
         'getV2AnalyticsSingle' => [
+            'application/json',
+        ],
+        'getV2AnalyticsTable' => [
             'application/json',
         ],
     ];
@@ -421,12 +430,388 @@ class AnalyticsApi
     }
 
     /**
+     * Operation getV2AnalyticsFunnel
+     *
+     * Fetch an analytics funnel
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsFunnel'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse
+     */
+    public function getV2AnalyticsFunnel($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsFunnel'][0])
+    {
+        list($response) = $this->getV2AnalyticsFunnelWithHttpInfo($analytic, $period, $filters, $start_date, $end_date, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getV2AnalyticsFunnelWithHttpInfo
+     *
+     * Fetch an analytics funnel
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsFunnel'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getV2AnalyticsFunnelWithHttpInfo($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsFunnel'][0])
+    {
+        $request = $this->getV2AnalyticsFunnelRequest($analytic, $period, $filters, $start_date, $end_date, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getV2AnalyticsFunnelAsync
+     *
+     * Fetch an analytics funnel
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsFunnel'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV2AnalyticsFunnelAsync($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsFunnel'][0])
+    {
+        return $this->getV2AnalyticsFunnelAsyncWithHttpInfo($analytic, $period, $filters, $start_date, $end_date, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getV2AnalyticsFunnelAsyncWithHttpInfo
+     *
+     * Fetch an analytics funnel
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsFunnel'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV2AnalyticsFunnelAsyncWithHttpInfo($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsFunnel'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsFunnel200Response';
+        $request = $this->getV2AnalyticsFunnelRequest($analytic, $period, $filters, $start_date, $end_date, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getV2AnalyticsFunnel'
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsFunnel'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getV2AnalyticsFunnelRequest($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsFunnel'][0])
+    {
+
+        // verify the required parameter 'analytic' is set
+        if ($analytic === null || (is_array($analytic) && count($analytic) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $analytic when calling getV2AnalyticsFunnel'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/v2/analytics/funnel';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $analytic,
+            'analytic', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $period,
+            'period', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $filters,
+            'filters', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getV2AnalyticsGraph
      *
      * Fetch analytics graph data
      *
      * @param  array $analytics A list of analytic IDs to fetch data for. (optional)
      * @param  string $period The time period to fetch data over. (optional)
+     * @param  string $grouping How data points are grouped over the period. (optional, default to 'daily')
      * @param  array $filters A set of filters which may be used for the analytics. (optional)
      * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
      * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
@@ -436,9 +821,9 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2AnalyticsGraph200Response
      */
-    public function getV2AnalyticsGraph($analytics = null, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
+    public function getV2AnalyticsGraph($analytics = null, $period = null, $grouping = 'daily', $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
     {
-        list($response) = $this->getV2AnalyticsGraphWithHttpInfo($analytics, $period, $filters, $start_date, $end_date, $contentType);
+        list($response) = $this->getV2AnalyticsGraphWithHttpInfo($analytics, $period, $grouping, $filters, $start_date, $end_date, $contentType);
         return $response;
     }
 
@@ -449,6 +834,7 @@ class AnalyticsApi
      *
      * @param  array $analytics A list of analytic IDs to fetch data for. (optional)
      * @param  string $period The time period to fetch data over. (optional)
+     * @param  string $grouping How data points are grouped over the period. (optional, default to 'daily')
      * @param  array $filters A set of filters which may be used for the analytics. (optional)
      * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
      * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
@@ -458,9 +844,9 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2AnalyticsGraph200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2AnalyticsGraphWithHttpInfo($analytics = null, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
+    public function getV2AnalyticsGraphWithHttpInfo($analytics = null, $period = null, $grouping = 'daily', $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
     {
-        $request = $this->getV2AnalyticsGraphRequest($analytics, $period, $filters, $start_date, $end_date, $contentType);
+        $request = $this->getV2AnalyticsGraphRequest($analytics, $period, $grouping, $filters, $start_date, $end_date, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -577,6 +963,7 @@ class AnalyticsApi
      *
      * @param  array $analytics A list of analytic IDs to fetch data for. (optional)
      * @param  string $period The time period to fetch data over. (optional)
+     * @param  string $grouping How data points are grouped over the period. (optional, default to 'daily')
      * @param  array $filters A set of filters which may be used for the analytics. (optional)
      * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
      * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
@@ -585,9 +972,9 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2AnalyticsGraphAsync($analytics = null, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
+    public function getV2AnalyticsGraphAsync($analytics = null, $period = null, $grouping = 'daily', $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
     {
-        return $this->getV2AnalyticsGraphAsyncWithHttpInfo($analytics, $period, $filters, $start_date, $end_date, $contentType)
+        return $this->getV2AnalyticsGraphAsyncWithHttpInfo($analytics, $period, $grouping, $filters, $start_date, $end_date, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -602,6 +989,7 @@ class AnalyticsApi
      *
      * @param  array $analytics A list of analytic IDs to fetch data for. (optional)
      * @param  string $period The time period to fetch data over. (optional)
+     * @param  string $grouping How data points are grouped over the period. (optional, default to 'daily')
      * @param  array $filters A set of filters which may be used for the analytics. (optional)
      * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
      * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
@@ -610,10 +998,10 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2AnalyticsGraphAsyncWithHttpInfo($analytics = null, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
+    public function getV2AnalyticsGraphAsyncWithHttpInfo($analytics = null, $period = null, $grouping = 'daily', $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsGraph200Response';
-        $request = $this->getV2AnalyticsGraphRequest($analytics, $period, $filters, $start_date, $end_date, $contentType);
+        $request = $this->getV2AnalyticsGraphRequest($analytics, $period, $grouping, $filters, $start_date, $end_date, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -656,6 +1044,7 @@ class AnalyticsApi
      *
      * @param  array $analytics A list of analytic IDs to fetch data for. (optional)
      * @param  string $period The time period to fetch data over. (optional)
+     * @param  string $grouping How data points are grouped over the period. (optional, default to 'daily')
      * @param  array $filters A set of filters which may be used for the analytics. (optional)
      * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
      * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
@@ -664,8 +1053,9 @@ class AnalyticsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2AnalyticsGraphRequest($analytics = null, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
+    public function getV2AnalyticsGraphRequest($analytics = null, $period = null, $grouping = 'daily', $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsGraph'][0])
     {
+
 
 
 
@@ -688,6 +1078,390 @@ class AnalyticsApi
             'form', // style
             true, // explode
             false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $period,
+            'period', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $grouping,
+            'grouping', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $filters,
+            'filters', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getV2AnalyticsPie
+     *
+     * Fetch an analytics pie chart
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsPie'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetV2AnalyticsPie200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse
+     */
+    public function getV2AnalyticsPie($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsPie'][0])
+    {
+        list($response) = $this->getV2AnalyticsPieWithHttpInfo($analytic, $period, $filters, $start_date, $end_date, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getV2AnalyticsPieWithHttpInfo
+     *
+     * Fetch an analytics pie chart
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsPie'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetV2AnalyticsPie200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getV2AnalyticsPieWithHttpInfo($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsPie'][0])
+    {
+        $request = $this->getV2AnalyticsPieRequest($analytic, $period, $filters, $start_date, $end_date, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\OpenAPI\Client\Model\GetV2AnalyticsPie200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\OpenAPI\Client\Model\GetV2AnalyticsPie200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\GetV2AnalyticsPie200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsPie200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetV2AnalyticsPie200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getV2AnalyticsPieAsync
+     *
+     * Fetch an analytics pie chart
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsPie'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV2AnalyticsPieAsync($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsPie'][0])
+    {
+        return $this->getV2AnalyticsPieAsyncWithHttpInfo($analytic, $period, $filters, $start_date, $end_date, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getV2AnalyticsPieAsyncWithHttpInfo
+     *
+     * Fetch an analytics pie chart
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsPie'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV2AnalyticsPieAsyncWithHttpInfo($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsPie'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsPie200Response';
+        $request = $this->getV2AnalyticsPieRequest($analytic, $period, $filters, $start_date, $end_date, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getV2AnalyticsPie'
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsPie'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getV2AnalyticsPieRequest($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, string $contentType = self::contentTypes['getV2AnalyticsPie'][0])
+    {
+
+        // verify the required parameter 'analytic' is set
+        if ($analytic === null || (is_array($analytic) && count($analytic) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $analytic when calling getV2AnalyticsPie'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/v2/analytics/pie';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $analytic,
+            'analytic', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
@@ -1088,6 +1862,420 @@ class AnalyticsApi
             $end_date,
             'end_date', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getV2AnalyticsTable
+     *
+     * Fetch an analytics table
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsTable'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetV2AnalyticsTable200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse
+     */
+    public function getV2AnalyticsTable($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, $page = null, $per_page = 25, string $contentType = self::contentTypes['getV2AnalyticsTable'][0])
+    {
+        list($response) = $this->getV2AnalyticsTableWithHttpInfo($analytic, $period, $filters, $start_date, $end_date, $page, $per_page, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getV2AnalyticsTableWithHttpInfo
+     *
+     * Fetch an analytics table
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsTable'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetV2AnalyticsTable200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getV2AnalyticsTableWithHttpInfo($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, $page = null, $per_page = 25, string $contentType = self::contentTypes['getV2AnalyticsTable'][0])
+    {
+        $request = $this->getV2AnalyticsTableRequest($analytic, $period, $filters, $start_date, $end_date, $page, $per_page, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\OpenAPI\Client\Model\GetV2AnalyticsTable200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\OpenAPI\Client\Model\GetV2AnalyticsTable200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\GetV2AnalyticsTable200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsTable200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetV2AnalyticsTable200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getV2AnalyticsTableAsync
+     *
+     * Fetch an analytics table
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsTable'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV2AnalyticsTableAsync($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, $page = null, $per_page = 25, string $contentType = self::contentTypes['getV2AnalyticsTable'][0])
+    {
+        return $this->getV2AnalyticsTableAsyncWithHttpInfo($analytic, $period, $filters, $start_date, $end_date, $page, $per_page, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getV2AnalyticsTableAsyncWithHttpInfo
+     *
+     * Fetch an analytics table
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsTable'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV2AnalyticsTableAsyncWithHttpInfo($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, $page = null, $per_page = 25, string $contentType = self::contentTypes['getV2AnalyticsTable'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetV2AnalyticsTable200Response';
+        $request = $this->getV2AnalyticsTableRequest($analytic, $period, $filters, $start_date, $end_date, $page, $per_page, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getV2AnalyticsTable'
+     *
+     * @param  string $analytic The ID of the analytic to fetch. (required)
+     * @param  string $period The time period to fetch data over. (optional)
+     * @param  array $filters A set of filters which may be used for the analytic. (optional)
+     * @param  string $start_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  string $end_date Only respected when &#39;period&#39; &#x3D; &#39;custom_range&#39;, in the format &#39;YYYY-MM-DD&#39;. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2AnalyticsTable'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getV2AnalyticsTableRequest($analytic, $period = null, $filters = null, $start_date = null, $end_date = null, $page = null, $per_page = 25, string $contentType = self::contentTypes['getV2AnalyticsTable'][0])
+    {
+
+        // verify the required parameter 'analytic' is set
+        if ($analytic === null || (is_array($analytic) && count($analytic) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $analytic when calling getV2AnalyticsTable'
+            );
+        }
+
+
+
+
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AnalyticsApi.getV2AnalyticsTable, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling AnalyticsApi.getV2AnalyticsTable, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling AnalyticsApi.getV2AnalyticsTable, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/v2/analytics/table';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $analytic,
+            'analytic', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $period,
+            'period', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $filters,
+            'filters', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required

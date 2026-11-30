@@ -140,7 +140,7 @@ try {
 ## `getV2ResourcesEmbedLatest()`
 
 ```php
-getV2ResourcesEmbedLatest($nonce): \OpenAPI\Client\Model\GetV2ResourcesEmbedLatest200Response
+getV2ResourcesEmbedLatest($nonce, $with): \OpenAPI\Client\Model\GetV2ResourcesEmbedLatest200Response
 ```
 
 Fetches the latest versions & license information
@@ -167,9 +167,10 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesEmbedApi(
     $config
 );
 $nonce = 'nonce_example'; // string | 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc).
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesEmbedLatest($nonce);
+    $result = $apiInstance->getV2ResourcesEmbedLatest($nonce, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesEmbedApi->getV2ResourcesEmbedLatest: ', $e->getMessage(), PHP_EOL;
@@ -181,6 +182,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **nonce** | **string**| 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). | [optional] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 

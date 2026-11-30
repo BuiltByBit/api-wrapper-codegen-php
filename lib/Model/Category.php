@@ -61,7 +61,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_url' => 'string',
         'description' => 'string',
         'fa_icon' => 'string',
-        'platform_image_url' => 'string',
+        'platform_img_url' => 'string',
         'title' => 'string',
         'children' => '\OpenAPI\Client\Model\Category[]'
     ];
@@ -78,7 +78,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_url' => null,
         'description' => null,
         'fa_icon' => null,
-        'platform_image_url' => null,
+        'platform_img_url' => null,
         'title' => null,
         'children' => null
     ];
@@ -93,7 +93,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_url' => false,
         'description' => false,
         'fa_icon' => false,
-        'platform_image_url' => false,
+        'platform_img_url' => false,
         'title' => false,
         'children' => false
     ];
@@ -188,7 +188,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_url' => 'category_url',
         'description' => 'description',
         'fa_icon' => 'fa_icon',
-        'platform_image_url' => 'platform_image_url',
+        'platform_img_url' => 'platform_img_url',
         'title' => 'title',
         'children' => 'Children'
     ];
@@ -203,7 +203,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_url' => 'setCategoryUrl',
         'description' => 'setDescription',
         'fa_icon' => 'setFaIcon',
-        'platform_image_url' => 'setPlatformImageUrl',
+        'platform_img_url' => 'setPlatformImgUrl',
         'title' => 'setTitle',
         'children' => 'setChildren'
     ];
@@ -218,7 +218,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category_url' => 'getCategoryUrl',
         'description' => 'getDescription',
         'fa_icon' => 'getFaIcon',
-        'platform_image_url' => 'getPlatformImageUrl',
+        'platform_img_url' => 'getPlatformImgUrl',
         'title' => 'getTitle',
         'children' => 'getChildren'
     ];
@@ -284,7 +284,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('category_url', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('fa_icon', $data ?? [], null);
-        $this->setIfExists('platform_image_url', $data ?? [], null);
+        $this->setIfExists('platform_img_url', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('children', $data ?? [], null);
     }
@@ -449,28 +449,28 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets platform_image_url
+     * Gets platform_img_url
      *
      * @return string|null
      */
-    public function getPlatformImageUrl()
+    public function getPlatformImgUrl()
     {
-        return $this->container['platform_image_url'];
+        return $this->container['platform_img_url'];
     }
 
     /**
-     * Sets platform_image_url
+     * Sets platform_img_url
      *
-     * @param string|null $platform_image_url platform_image_url
+     * @param string|null $platform_img_url platform_img_url
      *
      * @return self
      */
-    public function setPlatformImageUrl($platform_image_url)
+    public function setPlatformImgUrl($platform_img_url)
     {
-        if (is_null($platform_image_url)) {
-            throw new \InvalidArgumentException('non-nullable platform_image_url cannot be null');
+        if (is_null($platform_img_url)) {
+            throw new \InvalidArgumentException('non-nullable platform_img_url cannot be null');
         }
-        $this->container['platform_image_url'] = $platform_image_url;
+        $this->container['platform_img_url'] = $platform_img_url;
 
         return $this;
     }

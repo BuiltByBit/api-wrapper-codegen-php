@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Review Class Doc Comment
  *
  * @category Class
- * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this review relates to - &#39;Version&#39;: the version this review relates to - &#39;Reviewer&#39;: the member who gave this review
+ * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this review relates to (returned under the &#x60;resource&#x60; key) - &#39;Version&#39;: the version this review relates to (returned under the &#x60;version&#x60; key) - &#39;Reviewer&#39;: the member who gave this review (returned under the &#x60;reviewer&#x60; key)
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -205,9 +205,9 @@ class Review implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'message',
         'created_at' => 'created_at',
         'response' => 'response',
-        'resource' => 'Resource',
-        'version' => 'Version',
-        'reviewer' => 'Reviewer'
+        'resource' => 'resource',
+        'version' => 'version',
+        'reviewer' => 'reviewer'
     ];
 
     /**

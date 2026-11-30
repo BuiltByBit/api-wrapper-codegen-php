@@ -796,15 +796,16 @@ class ResourcesEmbedApi
      * Fetches the latest versions &amp; license information
      *
      * @param  string $nonce 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). (optional)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesEmbedLatest'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesEmbedLatest200Response
      */
-    public function getV2ResourcesEmbedLatest($nonce = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
+    public function getV2ResourcesEmbedLatest($nonce = null, $with = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
     {
-        list($response) = $this->getV2ResourcesEmbedLatestWithHttpInfo($nonce, $contentType);
+        list($response) = $this->getV2ResourcesEmbedLatestWithHttpInfo($nonce, $with, $contentType);
         return $response;
     }
 
@@ -814,15 +815,16 @@ class ResourcesEmbedApi
      * Fetches the latest versions &amp; license information
      *
      * @param  string $nonce 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). (optional)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesEmbedLatest'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesEmbedLatest200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesEmbedLatestWithHttpInfo($nonce = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
+    public function getV2ResourcesEmbedLatestWithHttpInfo($nonce = null, $with = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
     {
-        $request = $this->getV2ResourcesEmbedLatestRequest($nonce, $contentType);
+        $request = $this->getV2ResourcesEmbedLatestRequest($nonce, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -938,14 +940,15 @@ class ResourcesEmbedApi
      * Fetches the latest versions &amp; license information
      *
      * @param  string $nonce 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). (optional)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesEmbedLatest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesEmbedLatestAsync($nonce = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
+    public function getV2ResourcesEmbedLatestAsync($nonce = null, $with = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
     {
-        return $this->getV2ResourcesEmbedLatestAsyncWithHttpInfo($nonce, $contentType)
+        return $this->getV2ResourcesEmbedLatestAsyncWithHttpInfo($nonce, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -959,15 +962,16 @@ class ResourcesEmbedApi
      * Fetches the latest versions &amp; license information
      *
      * @param  string $nonce 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). (optional)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesEmbedLatest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesEmbedLatestAsyncWithHttpInfo($nonce = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
+    public function getV2ResourcesEmbedLatestAsyncWithHttpInfo($nonce = null, $with = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesEmbedLatest200Response';
-        $request = $this->getV2ResourcesEmbedLatestRequest($nonce, $contentType);
+        $request = $this->getV2ResourcesEmbedLatestRequest($nonce, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1009,13 +1013,15 @@ class ResourcesEmbedApi
      * Create request for operation 'getV2ResourcesEmbedLatest'
      *
      * @param  string $nonce 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). (optional)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesEmbedLatest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesEmbedLatestRequest($nonce = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
+    public function getV2ResourcesEmbedLatestRequest($nonce = null, $with = null, string $contentType = self::contentTypes['getV2ResourcesEmbedLatest'][0])
     {
+
 
 
 
@@ -1030,6 +1036,15 @@ class ResourcesEmbedApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $nonce,
             'nonce', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

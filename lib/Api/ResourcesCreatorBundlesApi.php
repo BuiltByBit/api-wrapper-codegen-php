@@ -131,15 +131,18 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundles
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundles'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorBundles200Response
      */
-    public function getV2ResourcesCreatorBundles($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
+    public function getV2ResourcesCreatorBundles($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorBundlesWithHttpInfo($bundle_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorBundlesWithHttpInfo($bundle_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -149,15 +152,18 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundles
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundles'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorBundles200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorBundlesWithHttpInfo($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
+    public function getV2ResourcesCreatorBundlesWithHttpInfo($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
     {
-        $request = $this->getV2ResourcesCreatorBundlesRequest($bundle_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorBundlesRequest($bundle_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -273,14 +279,17 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundles
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorBundlesAsync($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
+    public function getV2ResourcesCreatorBundlesAsync($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
     {
-        return $this->getV2ResourcesCreatorBundlesAsyncWithHttpInfo($bundle_ids, $contentType)
+        return $this->getV2ResourcesCreatorBundlesAsyncWithHttpInfo($bundle_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -294,15 +303,18 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundles
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorBundlesAsyncWithHttpInfo($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
+    public function getV2ResourcesCreatorBundlesAsyncWithHttpInfo($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorBundles200Response';
-        $request = $this->getV2ResourcesCreatorBundlesRequest($bundle_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorBundlesRequest($bundle_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -344,14 +356,29 @@ class ResourcesCreatorBundlesApi
      * Create request for operation 'getV2ResourcesCreatorBundles'
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorBundlesRequest($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
+    public function getV2ResourcesCreatorBundlesRequest($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundles'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorBundlesApi.getV2ResourcesCreatorBundles, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorBundlesApi.getV2ResourcesCreatorBundles, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorBundlesApi.getV2ResourcesCreatorBundles, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/bundles';
@@ -366,6 +393,33 @@ class ResourcesCreatorBundlesApi
             $bundle_ids,
             'bundle_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -438,15 +492,18 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundle entries
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundlesEntries'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorBundlesEntries200Response
      */
-    public function getV2ResourcesCreatorBundlesEntries($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
+    public function getV2ResourcesCreatorBundlesEntries($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorBundlesEntriesWithHttpInfo($bundle_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorBundlesEntriesWithHttpInfo($bundle_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -456,15 +513,18 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundle entries
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundlesEntries'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorBundlesEntries200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorBundlesEntriesWithHttpInfo($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
+    public function getV2ResourcesCreatorBundlesEntriesWithHttpInfo($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
     {
-        $request = $this->getV2ResourcesCreatorBundlesEntriesRequest($bundle_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorBundlesEntriesRequest($bundle_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -580,14 +640,17 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundle entries
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundlesEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorBundlesEntriesAsync($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
+    public function getV2ResourcesCreatorBundlesEntriesAsync($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
     {
-        return $this->getV2ResourcesCreatorBundlesEntriesAsyncWithHttpInfo($bundle_ids, $contentType)
+        return $this->getV2ResourcesCreatorBundlesEntriesAsyncWithHttpInfo($bundle_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -601,15 +664,18 @@ class ResourcesCreatorBundlesApi
      * Fetch a list of your bundle entries
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundlesEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorBundlesEntriesAsyncWithHttpInfo($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
+    public function getV2ResourcesCreatorBundlesEntriesAsyncWithHttpInfo($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorBundlesEntries200Response';
-        $request = $this->getV2ResourcesCreatorBundlesEntriesRequest($bundle_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorBundlesEntriesRequest($bundle_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -651,14 +717,29 @@ class ResourcesCreatorBundlesApi
      * Create request for operation 'getV2ResourcesCreatorBundlesEntries'
      *
      * @param  array $bundle_ids A comma-separated list of bundle IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBundlesEntries'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorBundlesEntriesRequest($bundle_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
+    public function getV2ResourcesCreatorBundlesEntriesRequest($bundle_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBundlesEntries'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorBundlesApi.getV2ResourcesCreatorBundlesEntries, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorBundlesApi.getV2ResourcesCreatorBundlesEntries, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorBundlesApi.getV2ResourcesCreatorBundlesEntries, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/bundles/entries';
@@ -673,6 +754,33 @@ class ResourcesCreatorBundlesApi
             $bundle_ids,
             'bundle_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

@@ -11,7 +11,7 @@ All URIs are relative to https://api.builtbybit.com, except if the operation def
 ## `getV2ResourcesCreatorBatch()`
 
 ```php
-getV2ResourcesCreatorBatch($batch_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorBatch200Response
+getV2ResourcesCreatorBatch($batch_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorBatch200Response
 ```
 
 Fetch a list of your batches edits
@@ -36,9 +36,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorBatchApi(
     $config
 );
 $batch_ids = NULL; // array | A comma-separated list of batch IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorBatch($batch_ids);
+    $result = $apiInstance->getV2ResourcesCreatorBatch($batch_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorBatchApi->getV2ResourcesCreatorBatch: ', $e->getMessage(), PHP_EOL;
@@ -50,6 +53,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **batch_ids** | [**array**](../Model/.md)| A comma-separated list of batch IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 
@@ -85,11 +91,17 @@ Batch edits will be processed in the background meaning a successful call to thi
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: token
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorBatchApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $post_v2_resources_creator_batch_request = new \OpenAPI\Client\Model\PostV2ResourcesCreatorBatchRequest(); // \OpenAPI\Client\Model\PostV2ResourcesCreatorBatchRequest
 
@@ -113,7 +125,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[token](../../README.md#token)
 
 ### HTTP request headers
 

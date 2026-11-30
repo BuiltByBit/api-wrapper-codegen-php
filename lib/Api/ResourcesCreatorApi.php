@@ -71,9 +71,6 @@ class ResourcesCreatorApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'getV2ResourcesCreatorAddons' => [
-            'application/json',
-        ],
         'getV2ResourcesCreatorLicenses' => [
             'application/json',
         ],
@@ -93,9 +90,6 @@ class ResourcesCreatorApi
             'application/json',
         ],
         'getV2ResourcesCreatorVersions' => [
-            'application/json',
-        ],
-        'postV2ResourcesCreatorAddonsUpdate' => [
             'application/json',
         ],
         'postV2ResourcesCreatorApiAssetsUpdate' => [
@@ -153,328 +147,24 @@ class ResourcesCreatorApi
     }
 
     /**
-     * Operation getV2ResourcesCreatorAddons
-     *
-     * Fetch a list of your resources&#39; addons
-     *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorAddons'] to see the possible values for this operation
-     *
-     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response
-     */
-    public function getV2ResourcesCreatorAddons($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorAddons'][0])
-    {
-        list($response) = $this->getV2ResourcesCreatorAddonsWithHttpInfo($resource_ids, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation getV2ResourcesCreatorAddonsWithHttpInfo
-     *
-     * Fetch a list of your resources&#39; addons
-     *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorAddons'] to see the possible values for this operation
-     *
-     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getV2ResourcesCreatorAddonsWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorAddons'][0])
-    {
-        $request = $this->getV2ResourcesCreatorAddonsRequest($resource_ids, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            switch($statusCode) {
-                case 200:
-                    if ('\OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-                if ($returnType !== 'string') {
-                    try {
-                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\JsonException $exception) {
-                        throw new ApiException(
-                            sprintf(
-                                'Error JSON decoding server response (%s)',
-                                $request->getUri()
-                            ),
-                            $statusCode,
-                            $response->getHeaders(),
-                            $content
-                        );
-                    }
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getV2ResourcesCreatorAddonsAsync
-     *
-     * Fetch a list of your resources&#39; addons
-     *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorAddons'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getV2ResourcesCreatorAddonsAsync($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorAddons'][0])
-    {
-        return $this->getV2ResourcesCreatorAddonsAsyncWithHttpInfo($resource_ids, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getV2ResourcesCreatorAddonsAsyncWithHttpInfo
-     *
-     * Fetch a list of your resources&#39; addons
-     *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorAddons'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getV2ResourcesCreatorAddonsAsyncWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorAddons'][0])
-    {
-        $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorAddons200Response';
-        $request = $this->getV2ResourcesCreatorAddonsRequest($resource_ids, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getV2ResourcesCreatorAddons'
-     *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorAddons'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getV2ResourcesCreatorAddonsRequest($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorAddons'][0])
-    {
-
-
-
-        $resourcePath = '/v2/resources/creator/addons';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $resource_ids,
-            'resource_ids', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation getV2ResourcesCreatorLicenses
      *
      * Fetch a list of your resources&#39; licenses
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorLicenses'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorLicenses200Response
      */
-    public function getV2ResourcesCreatorLicenses($resource_ids = null, $buyer_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
+    public function getV2ResourcesCreatorLicenses($resource_ids = null, $buyer_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorLicensesWithHttpInfo($resource_ids, $buyer_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorLicensesWithHttpInfo($resource_ids, $buyer_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -485,15 +175,18 @@ class ResourcesCreatorApi
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorLicenses'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorLicenses200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorLicensesWithHttpInfo($resource_ids = null, $buyer_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
+    public function getV2ResourcesCreatorLicensesWithHttpInfo($resource_ids = null, $buyer_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
     {
-        $request = $this->getV2ResourcesCreatorLicensesRequest($resource_ids, $buyer_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorLicensesRequest($resource_ids, $buyer_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -610,14 +303,17 @@ class ResourcesCreatorApi
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorLicenses'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorLicensesAsync($resource_ids = null, $buyer_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
+    public function getV2ResourcesCreatorLicensesAsync($resource_ids = null, $buyer_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
     {
-        return $this->getV2ResourcesCreatorLicensesAsyncWithHttpInfo($resource_ids, $buyer_ids, $contentType)
+        return $this->getV2ResourcesCreatorLicensesAsyncWithHttpInfo($resource_ids, $buyer_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -632,15 +328,18 @@ class ResourcesCreatorApi
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorLicenses'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorLicensesAsyncWithHttpInfo($resource_ids = null, $buyer_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
+    public function getV2ResourcesCreatorLicensesAsyncWithHttpInfo($resource_ids = null, $buyer_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorLicenses200Response';
-        $request = $this->getV2ResourcesCreatorLicensesRequest($resource_ids, $buyer_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorLicensesRequest($resource_ids, $buyer_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -683,15 +382,30 @@ class ResourcesCreatorApi
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorLicenses'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorLicensesRequest($resource_ids = null, $buyer_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
+    public function getV2ResourcesCreatorLicensesRequest($resource_ids = null, $buyer_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorLicenses'][0])
     {
 
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorLicenses, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorLicenses, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorLicenses, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/licenses';
@@ -715,6 +429,33 @@ class ResourcesCreatorApi
             $buyer_ids,
             'buyer_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -786,18 +527,22 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your resources&#39; purchases
      *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with &#x60;addon_ids&#x60;, purchases matching either list are returned. (optional)
+     * @param  array $addon_ids A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with &#x60;resource_ids&#x60;, purchases matching either list are returned. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty (optional)
      * @param  array $external_tids A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorPurchases'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorPurchases200Response
      */
-    public function getV2ResourcesCreatorPurchases($resource_ids = null, $buyer_ids = null, $external_tids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
+    public function getV2ResourcesCreatorPurchases($resource_ids = null, $addon_ids = null, $buyer_ids = null, $external_tids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorPurchasesWithHttpInfo($resource_ids, $buyer_ids, $external_tids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorPurchasesWithHttpInfo($resource_ids, $addon_ids, $buyer_ids, $external_tids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -806,18 +551,22 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your resources&#39; purchases
      *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with &#x60;addon_ids&#x60;, purchases matching either list are returned. (optional)
+     * @param  array $addon_ids A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with &#x60;resource_ids&#x60;, purchases matching either list are returned. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty (optional)
      * @param  array $external_tids A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorPurchases'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorPurchases200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorPurchasesWithHttpInfo($resource_ids = null, $buyer_ids = null, $external_tids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
+    public function getV2ResourcesCreatorPurchasesWithHttpInfo($resource_ids = null, $addon_ids = null, $buyer_ids = null, $external_tids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
     {
-        $request = $this->getV2ResourcesCreatorPurchasesRequest($resource_ids, $buyer_ids, $external_tids, $contentType);
+        $request = $this->getV2ResourcesCreatorPurchasesRequest($resource_ids, $addon_ids, $buyer_ids, $external_tids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -932,17 +681,21 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your resources&#39; purchases
      *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with &#x60;addon_ids&#x60;, purchases matching either list are returned. (optional)
+     * @param  array $addon_ids A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with &#x60;resource_ids&#x60;, purchases matching either list are returned. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty (optional)
      * @param  array $external_tids A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorPurchases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorPurchasesAsync($resource_ids = null, $buyer_ids = null, $external_tids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
+    public function getV2ResourcesCreatorPurchasesAsync($resource_ids = null, $addon_ids = null, $buyer_ids = null, $external_tids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
     {
-        return $this->getV2ResourcesCreatorPurchasesAsyncWithHttpInfo($resource_ids, $buyer_ids, $external_tids, $contentType)
+        return $this->getV2ResourcesCreatorPurchasesAsyncWithHttpInfo($resource_ids, $addon_ids, $buyer_ids, $external_tids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -955,18 +708,22 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your resources&#39; purchases
      *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with &#x60;addon_ids&#x60;, purchases matching either list are returned. (optional)
+     * @param  array $addon_ids A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with &#x60;resource_ids&#x60;, purchases matching either list are returned. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty (optional)
      * @param  array $external_tids A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorPurchases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorPurchasesAsyncWithHttpInfo($resource_ids = null, $buyer_ids = null, $external_tids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
+    public function getV2ResourcesCreatorPurchasesAsyncWithHttpInfo($resource_ids = null, $addon_ids = null, $buyer_ids = null, $external_tids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorPurchases200Response';
-        $request = $this->getV2ResourcesCreatorPurchasesRequest($resource_ids, $buyer_ids, $external_tids, $contentType);
+        $request = $this->getV2ResourcesCreatorPurchasesRequest($resource_ids, $addon_ids, $buyer_ids, $external_tids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1007,19 +764,36 @@ class ResourcesCreatorApi
     /**
      * Create request for operation 'getV2ResourcesCreatorPurchases'
      *
-     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with &#x60;addon_ids&#x60;, purchases matching either list are returned. (optional)
+     * @param  array $addon_ids A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with &#x60;resource_ids&#x60;, purchases matching either list are returned. (optional)
      * @param  array $buyer_ids A comma-separated list of buyer IDs to filter on. No filter is applied if empty (optional)
      * @param  array $external_tids A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorPurchases'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorPurchasesRequest($resource_ids = null, $buyer_ids = null, $external_tids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
+    public function getV2ResourcesCreatorPurchasesRequest($resource_ids = null, $addon_ids = null, $buyer_ids = null, $external_tids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorPurchases'][0])
     {
 
 
 
+
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorPurchases, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorPurchases, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorPurchases, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/purchases';
@@ -1040,6 +814,15 @@ class ResourcesCreatorApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $addon_ids,
+            'addon_ids', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $buyer_ids,
             'buyer_ids', // param base name
             'array', // openApiType
@@ -1052,6 +835,33 @@ class ResourcesCreatorApi
             $external_tids,
             'external_tids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1124,15 +934,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorResources'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorResources200Response
      */
-    public function getV2ResourcesCreatorResources($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
+    public function getV2ResourcesCreatorResources($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorResourcesWithHttpInfo($resource_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorResourcesWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -1142,15 +955,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorResources'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorResources200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorResourcesWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
+    public function getV2ResourcesCreatorResourcesWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
     {
-        $request = $this->getV2ResourcesCreatorResourcesRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorResourcesRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1266,14 +1082,17 @@ class ResourcesCreatorApi
      * Fetch a list of your resources
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorResources'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorResourcesAsync($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
+    public function getV2ResourcesCreatorResourcesAsync($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
     {
-        return $this->getV2ResourcesCreatorResourcesAsyncWithHttpInfo($resource_ids, $contentType)
+        return $this->getV2ResourcesCreatorResourcesAsyncWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1287,15 +1106,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorResources'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorResourcesAsyncWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
+    public function getV2ResourcesCreatorResourcesAsyncWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorResources200Response';
-        $request = $this->getV2ResourcesCreatorResourcesRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorResourcesRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1337,14 +1159,29 @@ class ResourcesCreatorApi
      * Create request for operation 'getV2ResourcesCreatorResources'
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorResources'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorResourcesRequest($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
+    public function getV2ResourcesCreatorResourcesRequest($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorResources'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorResources, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorResources, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorResources, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/resources';
@@ -1359,6 +1196,33 @@ class ResourcesCreatorApi
             $resource_ids,
             'resource_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1431,15 +1295,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; reviews
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorReviews'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorReviews200Response
      */
-    public function getV2ResourcesCreatorReviews($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
+    public function getV2ResourcesCreatorReviews($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorReviewsWithHttpInfo($resource_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorReviewsWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -1449,15 +1316,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; reviews
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorReviews'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorReviews200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorReviewsWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
+    public function getV2ResourcesCreatorReviewsWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
     {
-        $request = $this->getV2ResourcesCreatorReviewsRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorReviewsRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1573,14 +1443,17 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; reviews
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorReviews'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorReviewsAsync($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
+    public function getV2ResourcesCreatorReviewsAsync($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
     {
-        return $this->getV2ResourcesCreatorReviewsAsyncWithHttpInfo($resource_ids, $contentType)
+        return $this->getV2ResourcesCreatorReviewsAsyncWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1594,15 +1467,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; reviews
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorReviews'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorReviewsAsyncWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
+    public function getV2ResourcesCreatorReviewsAsyncWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorReviews200Response';
-        $request = $this->getV2ResourcesCreatorReviewsRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorReviewsRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1644,14 +1520,29 @@ class ResourcesCreatorApi
      * Create request for operation 'getV2ResourcesCreatorReviews'
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorReviews'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorReviewsRequest($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
+    public function getV2ResourcesCreatorReviewsRequest($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorReviews'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorReviews, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorReviews, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorReviews, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/reviews';
@@ -1666,6 +1557,33 @@ class ResourcesCreatorApi
             $resource_ids,
             'resource_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1705,6 +1623,11 @@ class ResourcesCreatorApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -1732,15 +1655,18 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your stores
      *
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorStores'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorStores200Response
      */
-    public function getV2ResourcesCreatorStores(string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
+    public function getV2ResourcesCreatorStores($page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorStoresWithHttpInfo($contentType);
+        list($response) = $this->getV2ResourcesCreatorStoresWithHttpInfo($page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -1749,15 +1675,18 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your stores
      *
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorStores'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorStores200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorStoresWithHttpInfo(string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
+    public function getV2ResourcesCreatorStoresWithHttpInfo($page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
     {
-        $request = $this->getV2ResourcesCreatorStoresRequest($contentType);
+        $request = $this->getV2ResourcesCreatorStoresRequest($page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1872,14 +1801,17 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your stores
      *
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorStores'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorStoresAsync(string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
+    public function getV2ResourcesCreatorStoresAsync($page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
     {
-        return $this->getV2ResourcesCreatorStoresAsyncWithHttpInfo($contentType)
+        return $this->getV2ResourcesCreatorStoresAsyncWithHttpInfo($page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1892,15 +1824,18 @@ class ResourcesCreatorApi
      *
      * Fetch a list of your stores
      *
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorStores'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorStoresAsyncWithHttpInfo(string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
+    public function getV2ResourcesCreatorStoresAsyncWithHttpInfo($page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorStores200Response';
-        $request = $this->getV2ResourcesCreatorStoresRequest($contentType);
+        $request = $this->getV2ResourcesCreatorStoresRequest($page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1941,13 +1876,28 @@ class ResourcesCreatorApi
     /**
      * Create request for operation 'getV2ResourcesCreatorStores'
      *
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorStores'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorStoresRequest(string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
+    public function getV2ResourcesCreatorStoresRequest($page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorStores'][0])
     {
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorStores, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorStores, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorStores, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/stores';
@@ -1957,6 +1907,33 @@ class ResourcesCreatorApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
 
@@ -2025,15 +2002,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resource&#39;s updates
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorUpdates'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorUpdates200Response
      */
-    public function getV2ResourcesCreatorUpdates($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
+    public function getV2ResourcesCreatorUpdates($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorUpdatesWithHttpInfo($resource_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorUpdatesWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -2043,15 +2023,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resource&#39;s updates
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorUpdates'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorUpdates200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorUpdatesWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
+    public function getV2ResourcesCreatorUpdatesWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
     {
-        $request = $this->getV2ResourcesCreatorUpdatesRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorUpdatesRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2167,14 +2150,17 @@ class ResourcesCreatorApi
      * Fetch a list of your resource&#39;s updates
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorUpdates'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorUpdatesAsync($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
+    public function getV2ResourcesCreatorUpdatesAsync($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
     {
-        return $this->getV2ResourcesCreatorUpdatesAsyncWithHttpInfo($resource_ids, $contentType)
+        return $this->getV2ResourcesCreatorUpdatesAsyncWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2188,15 +2174,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resource&#39;s updates
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorUpdates'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorUpdatesAsyncWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
+    public function getV2ResourcesCreatorUpdatesAsyncWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorUpdates200Response';
-        $request = $this->getV2ResourcesCreatorUpdatesRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorUpdatesRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2238,14 +2227,29 @@ class ResourcesCreatorApi
      * Create request for operation 'getV2ResourcesCreatorUpdates'
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorUpdates'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorUpdatesRequest($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
+    public function getV2ResourcesCreatorUpdatesRequest($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorUpdates'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorUpdates, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorUpdates, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorUpdates, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/updates';
@@ -2260,6 +2264,33 @@ class ResourcesCreatorApi
             $resource_ids,
             'resource_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2332,15 +2363,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; versions
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorVersions'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorVersions200Response
      */
-    public function getV2ResourcesCreatorVersions($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
+    public function getV2ResourcesCreatorVersions($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorVersionsWithHttpInfo($resource_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorVersionsWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -2350,15 +2384,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; versions
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorVersions'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorVersions200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorVersionsWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
+    public function getV2ResourcesCreatorVersionsWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
     {
-        $request = $this->getV2ResourcesCreatorVersionsRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorVersionsRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2474,14 +2511,17 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; versions
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorVersions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorVersionsAsync($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
+    public function getV2ResourcesCreatorVersionsAsync($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
     {
-        return $this->getV2ResourcesCreatorVersionsAsyncWithHttpInfo($resource_ids, $contentType)
+        return $this->getV2ResourcesCreatorVersionsAsyncWithHttpInfo($resource_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2495,15 +2535,18 @@ class ResourcesCreatorApi
      * Fetch a list of your resources&#39; versions
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorVersions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorVersionsAsyncWithHttpInfo($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
+    public function getV2ResourcesCreatorVersionsAsyncWithHttpInfo($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorVersions200Response';
-        $request = $this->getV2ResourcesCreatorVersionsRequest($resource_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorVersionsRequest($resource_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2545,14 +2588,29 @@ class ResourcesCreatorApi
      * Create request for operation 'getV2ResourcesCreatorVersions'
      *
      * @param  array $resource_ids A comma-separated list of resource IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorVersions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorVersionsRequest($resource_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
+    public function getV2ResourcesCreatorVersionsRequest($resource_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorVersions'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorApi.getV2ResourcesCreatorVersions, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorVersions, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorApi.getV2ResourcesCreatorVersions, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/versions';
@@ -2567,6 +2625,33 @@ class ResourcesCreatorApi
             $resource_ids,
             'resource_ids', // param base name
             'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2634,233 +2719,6 @@ class ResourcesCreatorApi
     }
 
     /**
-     * Operation postV2ResourcesCreatorAddonsUpdate
-     *
-     * Post an addon update
-     *
-     * @param  \OpenAPI\Client\Model\PostV2ResourcesCreatorAddonsUpdateRequest $post_v2_resources_creator_addons_update_request Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV2ResourcesCreatorAddonsUpdate'] to see the possible values for this operation
-     *
-     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return void
-     */
-    public function postV2ResourcesCreatorAddonsUpdate($post_v2_resources_creator_addons_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorAddonsUpdate'][0])
-    {
-        $this->postV2ResourcesCreatorAddonsUpdateWithHttpInfo($post_v2_resources_creator_addons_update_request, $contentType);
-    }
-
-    /**
-     * Operation postV2ResourcesCreatorAddonsUpdateWithHttpInfo
-     *
-     * Post an addon update
-     *
-     * @param  \OpenAPI\Client\Model\PostV2ResourcesCreatorAddonsUpdateRequest $post_v2_resources_creator_addons_update_request Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV2ResourcesCreatorAddonsUpdate'] to see the possible values for this operation
-     *
-     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws \InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function postV2ResourcesCreatorAddonsUpdateWithHttpInfo($post_v2_resources_creator_addons_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorAddonsUpdate'][0])
-    {
-        $request = $this->postV2ResourcesCreatorAddonsUpdateRequest($post_v2_resources_creator_addons_update_request, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return [null, $statusCode, $response->getHeaders()];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation postV2ResourcesCreatorAddonsUpdateAsync
-     *
-     * Post an addon update
-     *
-     * @param  \OpenAPI\Client\Model\PostV2ResourcesCreatorAddonsUpdateRequest $post_v2_resources_creator_addons_update_request Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV2ResourcesCreatorAddonsUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function postV2ResourcesCreatorAddonsUpdateAsync($post_v2_resources_creator_addons_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorAddonsUpdate'][0])
-    {
-        return $this->postV2ResourcesCreatorAddonsUpdateAsyncWithHttpInfo($post_v2_resources_creator_addons_update_request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation postV2ResourcesCreatorAddonsUpdateAsyncWithHttpInfo
-     *
-     * Post an addon update
-     *
-     * @param  \OpenAPI\Client\Model\PostV2ResourcesCreatorAddonsUpdateRequest $post_v2_resources_creator_addons_update_request Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV2ResourcesCreatorAddonsUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function postV2ResourcesCreatorAddonsUpdateAsyncWithHttpInfo($post_v2_resources_creator_addons_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorAddonsUpdate'][0])
-    {
-        $returnType = '';
-        $request = $this->postV2ResourcesCreatorAddonsUpdateRequest($post_v2_resources_creator_addons_update_request, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'postV2ResourcesCreatorAddonsUpdate'
-     *
-     * @param  \OpenAPI\Client\Model\PostV2ResourcesCreatorAddonsUpdateRequest $post_v2_resources_creator_addons_update_request Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV2ResourcesCreatorAddonsUpdate'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function postV2ResourcesCreatorAddonsUpdateRequest($post_v2_resources_creator_addons_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorAddonsUpdate'][0])
-    {
-
-
-
-        $resourcePath = '/v2/resources/creator/addons/update';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            [],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($post_v2_resources_creator_addons_update_request)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($post_v2_resources_creator_addons_update_request));
-            } else {
-                $httpBody = $post_v2_resources_creator_addons_update_request;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires API key authentication
-        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
-        if ($apiKey !== null) {
-            $headers['Authorization'] = $apiKey;
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation postV2ResourcesCreatorApiAssetsUpdate
      *
      * Post an API asset update
@@ -2870,11 +2728,12 @@ class ResourcesCreatorApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return void
+     * @return \OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse
      */
     public function postV2ResourcesCreatorApiAssetsUpdate($post_v2_resources_creator_api_assets_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorApiAssetsUpdate'][0])
     {
-        $this->postV2ResourcesCreatorApiAssetsUpdateWithHttpInfo($post_v2_resources_creator_api_assets_update_request, $contentType);
+        list($response) = $this->postV2ResourcesCreatorApiAssetsUpdateWithHttpInfo($post_v2_resources_creator_api_assets_update_request, $contentType);
+        return $response;
     }
 
     /**
@@ -2887,7 +2746,7 @@ class ResourcesCreatorApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response|\OpenAPI\Client\Model\GetResourcesDiscoverResources4XXResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2ResourcesCreatorApiAssetsUpdateWithHttpInfo($post_v2_resources_creator_api_assets_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorApiAssetsUpdate'][0])
     {
@@ -2928,10 +2787,76 @@ class ResourcesCreatorApi
                 );
             }
 
-            return [null, $statusCode, $response->getHeaders()];
+            switch($statusCode) {
+                case 200:
+                    if ('\OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                
+            }
+
+            $returnType = '\OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
 
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                
             }
             throw $e;
         }
@@ -2971,14 +2896,27 @@ class ResourcesCreatorApi
      */
     public function postV2ResourcesCreatorApiAssetsUpdateAsyncWithHttpInfo($post_v2_resources_creator_api_assets_update_request = null, string $contentType = self::contentTypes['postV2ResourcesCreatorApiAssetsUpdate'][0])
     {
-        $returnType = '';
+        $returnType = '\OpenAPI\Client\Model\PostV2ResourcesCreatorApiAssetsUpdate200Response';
         $request = $this->postV2ResourcesCreatorApiAssetsUpdateRequest($post_v2_resources_creator_api_assets_update_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
@@ -3023,7 +2961,7 @@ class ResourcesCreatorApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );

@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Update Class Doc Comment
  *
  * @category Class
- * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this update relates to - &#39;Description&#39;: the rendered description of the update
+ * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this update relates to (returned under the &#x60;resource&#x60; key) - &#39;Description&#39;: the rendered description of the update
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -187,7 +187,7 @@ class Update implements ModelInterface, ArrayAccess, \JsonSerializable
         'created_at' => 'created_at',
         'title' => 'title',
         'description' => 'Description',
-        'resource' => 'Resource'
+        'resource' => 'resource'
     ];
 
     /**

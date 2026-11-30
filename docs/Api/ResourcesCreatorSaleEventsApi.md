@@ -11,7 +11,7 @@ All URIs are relative to https://api.builtbybit.com, except if the operation def
 ## `getV2ResourcesCreatorSaleEvents()`
 
 ```php
-getV2ResourcesCreatorSaleEvents($sale_event_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorSaleEvents200Response
+getV2ResourcesCreatorSaleEvents($sale_event_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorSaleEvents200Response
 ```
 
 Fetch a list of your sale events
@@ -36,9 +36,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorSaleEventsApi(
     $config
 );
 $sale_event_ids = NULL; // array | A comma-separated list of sale event IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorSaleEvents($sale_event_ids);
+    $result = $apiInstance->getV2ResourcesCreatorSaleEvents($sale_event_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorSaleEventsApi->getV2ResourcesCreatorSaleEvents: ', $e->getMessage(), PHP_EOL;
@@ -50,6 +53,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **sale_event_ids** | [**array**](../Model/.md)| A comma-separated list of sale event IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 
@@ -71,7 +77,7 @@ try {
 ## `getV2ResourcesCreatorSaleEventsEntries()`
 
 ```php
-getV2ResourcesCreatorSaleEventsEntries($sale_event_ids): \OpenAPI\Client\Model\GetV2ResourcesCreatorSaleEventsEntries200Response
+getV2ResourcesCreatorSaleEventsEntries($sale_event_ids, $page, $per_page, $with): \OpenAPI\Client\Model\GetV2ResourcesCreatorSaleEventsEntries200Response
 ```
 
 Fetch a list of your sale event entries
@@ -96,9 +102,12 @@ $apiInstance = new OpenAPI\Client\Api\ResourcesCreatorSaleEventsApi(
     $config
 );
 $sale_event_ids = NULL; // array | A comma-separated list of sale event IDs to filter on. No filter is applied if empty.
+$page = 56; // int | The page number/offset to return items for.
+$per_page = 25; // int | The number of items per page to return.
+$with = 'with_example'; // string | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 
 try {
-    $result = $apiInstance->getV2ResourcesCreatorSaleEventsEntries($sale_event_ids);
+    $result = $apiInstance->getV2ResourcesCreatorSaleEventsEntries($sale_event_ids, $page, $per_page, $with);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesCreatorSaleEventsApi->getV2ResourcesCreatorSaleEventsEntries: ', $e->getMessage(), PHP_EOL;
@@ -110,6 +119,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **sale_event_ids** | [**array**](../Model/.md)| A comma-separated list of sale event IDs to filter on. No filter is applied if empty. | [optional] |
+| **page** | **int**| The page number/offset to return items for. | [optional] |
+| **per_page** | **int**| The number of items per page to return. | [optional] [default to 25] |
+| **with** | **string**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] |
 
 ### Return type
 

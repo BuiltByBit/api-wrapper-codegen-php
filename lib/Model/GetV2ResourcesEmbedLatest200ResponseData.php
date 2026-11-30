@@ -172,8 +172,8 @@ class GetV2ResourcesEmbedLatest200ResponseData implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $attributeMap = [
-        'current' => 'current',
-        'latest' => 'latest',
+        'current' => 'Current',
+        'latest' => 'Latest',
         'has_usage_rights' => 'has_usage_rights'
     ];
 

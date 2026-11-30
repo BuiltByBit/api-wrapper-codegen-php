@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Addon Class Doc Comment
  *
  * @category Class
- * @description Supported &#39;with&#39; hints: - Resource: the resource this addon belongs to
+ * @description Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this addon belongs to (returned under the &#x60;resource&#x60; key)
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -207,7 +207,7 @@ class Addon implements ModelInterface, ArrayAccess, \JsonSerializable
         'default' => 'default',
         'list_price' => 'ListPrice',
         'final_price' => 'FinalPrice',
-        'resource' => 'Resource'
+        'resource' => 'resource'
     ];
 
     /**

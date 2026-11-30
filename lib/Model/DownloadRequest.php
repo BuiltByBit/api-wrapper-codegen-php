@@ -62,7 +62,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'content_id' => 'int',
         'user_id' => 'int',
         'token' => 'string',
-        'expires' => 'int'
+        'expires_at' => 'int'
     ];
 
     /**
@@ -78,7 +78,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'content_id' => null,
         'user_id' => null,
         'token' => null,
-        'expires' => null
+        'expires_at' => null
     ];
 
     /**
@@ -92,7 +92,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'content_id' => false,
         'user_id' => false,
         'token' => false,
-        'expires' => false
+        'expires_at' => false
     ];
 
     /**
@@ -186,7 +186,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'content_id' => 'content_id',
         'user_id' => 'user_id',
         'token' => 'token',
-        'expires' => 'expires'
+        'expires_at' => 'expires_at'
     ];
 
     /**
@@ -200,7 +200,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'content_id' => 'setContentId',
         'user_id' => 'setUserId',
         'token' => 'setToken',
-        'expires' => 'setExpires'
+        'expires_at' => 'setExpiresAt'
     ];
 
     /**
@@ -214,7 +214,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'content_id' => 'getContentId',
         'user_id' => 'getUserId',
         'token' => 'getToken',
-        'expires' => 'getExpires'
+        'expires_at' => 'getExpiresAt'
     ];
 
     /**
@@ -279,7 +279,7 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('content_id', $data ?? [], null);
         $this->setIfExists('user_id', $data ?? [], null);
         $this->setIfExists('token', $data ?? [], null);
-        $this->setIfExists('expires', $data ?? [], null);
+        $this->setIfExists('expires_at', $data ?? [], null);
     }
 
     /**
@@ -460,28 +460,28 @@ class DownloadRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets expires
+     * Gets expires_at
      *
      * @return int|null
      */
-    public function getExpires()
+    public function getExpiresAt()
     {
-        return $this->container['expires'];
+        return $this->container['expires_at'];
     }
 
     /**
-     * Sets expires
+     * Sets expires_at
      *
-     * @param int|null $expires expires
+     * @param int|null $expires_at expires_at
      *
      * @return self
      */
-    public function setExpires($expires)
+    public function setExpiresAt($expires_at)
     {
-        if (is_null($expires)) {
-            throw new \InvalidArgumentException('non-nullable expires cannot be null');
+        if (is_null($expires_at)) {
+            throw new \InvalidArgumentException('non-nullable expires_at cannot be null');
         }
-        $this->container['expires'] = $expires;
+        $this->container['expires_at'] = $expires_at;
 
         return $this;
     }

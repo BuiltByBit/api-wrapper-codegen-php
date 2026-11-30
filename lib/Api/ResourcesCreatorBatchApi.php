@@ -131,15 +131,18 @@ class ResourcesCreatorBatchApi
      * Fetch a list of your batches edits
      *
      * @param  array $batch_ids A comma-separated list of batch IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBatch'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetV2ResourcesCreatorBatch200Response
      */
-    public function getV2ResourcesCreatorBatch($batch_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
+    public function getV2ResourcesCreatorBatch($batch_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
     {
-        list($response) = $this->getV2ResourcesCreatorBatchWithHttpInfo($batch_ids, $contentType);
+        list($response) = $this->getV2ResourcesCreatorBatchWithHttpInfo($batch_ids, $page, $per_page, $with, $contentType);
         return $response;
     }
 
@@ -149,15 +152,18 @@ class ResourcesCreatorBatchApi
      * Fetch a list of your batches edits
      *
      * @param  array $batch_ids A comma-separated list of batch IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBatch'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetV2ResourcesCreatorBatch200Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV2ResourcesCreatorBatchWithHttpInfo($batch_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
+    public function getV2ResourcesCreatorBatchWithHttpInfo($batch_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
     {
-        $request = $this->getV2ResourcesCreatorBatchRequest($batch_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorBatchRequest($batch_ids, $page, $per_page, $with, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -273,14 +279,17 @@ class ResourcesCreatorBatchApi
      * Fetch a list of your batches edits
      *
      * @param  array $batch_ids A comma-separated list of batch IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorBatchAsync($batch_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
+    public function getV2ResourcesCreatorBatchAsync($batch_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
     {
-        return $this->getV2ResourcesCreatorBatchAsyncWithHttpInfo($batch_ids, $contentType)
+        return $this->getV2ResourcesCreatorBatchAsyncWithHttpInfo($batch_ids, $page, $per_page, $with, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -294,15 +303,18 @@ class ResourcesCreatorBatchApi
      * Fetch a list of your batches edits
      *
      * @param  array $batch_ids A comma-separated list of batch IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV2ResourcesCreatorBatchAsyncWithHttpInfo($batch_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
+    public function getV2ResourcesCreatorBatchAsyncWithHttpInfo($batch_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetV2ResourcesCreatorBatch200Response';
-        $request = $this->getV2ResourcesCreatorBatchRequest($batch_ids, $contentType);
+        $request = $this->getV2ResourcesCreatorBatchRequest($batch_ids, $page, $per_page, $with, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -344,14 +356,29 @@ class ResourcesCreatorBatchApi
      * Create request for operation 'getV2ResourcesCreatorBatch'
      *
      * @param  array $batch_ids A comma-separated list of batch IDs to filter on. No filter is applied if empty. (optional)
+     * @param  int $page The page number/offset to return items for. (optional)
+     * @param  int $per_page The number of items per page to return. (optional, default to 25)
+     * @param  string $with A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV2ResourcesCreatorBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV2ResourcesCreatorBatchRequest($batch_ids = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
+    public function getV2ResourcesCreatorBatchRequest($batch_ids = null, $page = null, $per_page = 25, $with = null, string $contentType = self::contentTypes['getV2ResourcesCreatorBatch'][0])
     {
 
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ResourcesCreatorBatchApi.getV2ResourcesCreatorBatch, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorBatchApi.getV2ResourcesCreatorBatch, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling ResourcesCreatorBatchApi.getV2ResourcesCreatorBatch, must be bigger than or equal to 1.');
+        }
+        
 
 
         $resourcePath = '/v2/resources/creator/batch';
@@ -368,6 +395,33 @@ class ResourcesCreatorBatchApi
             'array', // openApiType
             'form', // style
             false, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $with,
+            'with', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
             false // required
         ) ?? []);
 
@@ -710,6 +764,11 @@ class ResourcesCreatorBatchApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {

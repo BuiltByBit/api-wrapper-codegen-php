@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Purchase Class Doc Comment
  *
  * @category Class
- * @description Supported &#39;with&#39; hints: - &#39;Buyer&#39;: the buyer of the purchase - &#39;Seller&#39;: the seller of the purchase - &#39;Resource&#39;: the resource purchased, if content_type &#x3D; &#39;resource&#39; - &#39;Addon&#39;: the addon purchased, if content_type &#x3D; &#39;addon&#39;
+ * @description Supported &#39;with&#39; hints: - &#39;Buyer&#39;: the buyer of the purchase - &#39;Seller&#39;: the seller of the purchase - &#39;Resource&#39;: the resource purchased, if content_type &#x3D; &#39;resource&#39; (returned under the &#x60;resource&#x60; key) - &#39;Addon&#39;: the addon purchased, if content_type &#x3D; &#39;addon&#39; (returned under the &#x60;addon&#x60; key)
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -240,8 +240,8 @@ class Purchase implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_fee' => 'PlatformFee',
         'ad_fee_payment' => 'AdFeePayment',
         'ad_fee_credit' => 'AdFeeCredit',
-        'resource' => 'Resource',
-        'addon' => 'Addon',
+        'resource' => 'resource',
+        'addon' => 'addon',
         'buyer' => 'Buyer',
         'seller' => 'Seller'
     ];
